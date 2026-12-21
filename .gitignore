@@ -40,6 +40,10 @@ data/ratelimit.json
 data/*.json
 !data/config.example.json
 !data/ddns_config.example.json
+# 模块数据 example 模板入库(用户复制后填自己的值)
+!data/blog/*.example.json
+!data/links/*.example.json
+!data/pages/*.example.json
 data/cache/
 data/logs/
 data/caddy/
