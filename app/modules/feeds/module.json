@@ -1,0 +1,23 @@
+{
+  "name": "feeds",
+  "title": "外部源聚合",
+  "description": "配置驱动的外部数据源聚合:用户自定义源(JSON API),缓存后统一展示。hotlist/API 目录等个人形态由此配置生成,不再是固定模块",
+  "version": "1.0.0",
+  "icon": "rss", "lucide": "rss",
+  "nav_order": 12,
+  "settings": {
+    "cache_ttl": {"type": "number", "default": 30, "label": "缓存分钟数"}
+  },
+  "content_type": {
+    "storage": "json",
+    "file": "feeds/sources",
+    "fields": {
+      "name": {"type": "text", "required": true},
+      "url": {"type": "text", "required": true},
+      "json_path": {"type": "text"},
+      "title_field": {"type": "text"},
+      "link_field": {"type": "text"},
+      "refresh_minutes": {"type": "number", "default": 30}
+    }
+  }
+}

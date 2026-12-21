@@ -1,7 +1,0 @@
-{
-    "name": "knowledge",
-    "title": "知识库",
-    "lucide": "book-open",
-    "nav_order": 2,
-    "core": false
-}

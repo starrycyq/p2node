@@ -12,7 +12,6 @@ Router::get('/', function () {
     $posts = isset($enabledModules['blog']) ? Storage::json('blog/posts') : [];
     $items = isset($enabledModules['portfolio']) ? Storage::json('portfolio/items') : [];
     $links = isset($enabledModules['links']) ? Storage::json('links/items') : [];
-    $timeline = isset($enabledModules['timeline']) ? Storage::json('timeline/items') : [];
     $albums = isset($enabledModules['gallery']) ? Storage::json('gallery/albums') : [];
     $files = isset($enabledModules['files']) ? Storage::list('uploads') : [];
 
@@ -21,7 +20,6 @@ Router::get('/', function () {
         'posts' => $posts,
         'items' => $items,
         'links' => $links,
-        'timeline' => $timeline,
         'albums' => $albums,
         'files' => $files,
     ]);

@@ -1,7 +1,0 @@
-{
-    "name": "tools",
-    "title": "工具",
-    "lucide": "wrench",
-    "nav_order": 5,
-    "core": false
-}

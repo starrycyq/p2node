@@ -19,10 +19,6 @@
         <div class="num"><?= $stats['links'] ?? 0 ?></div>
         <div class="label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 链接</div>
     </a>
-    <a href="/admin/timeline" class="stat" style="text-decoration: none; color: inherit;">
-        <div class="num"><?= $stats['timeline'] ?? 0 ?></div>
-        <div class="label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 动态</div>
-    </a>
     <a href="/admin/files" class="stat" style="text-decoration: none; color: inherit;">
         <div class="num"><?= $stats['files'] ?? 0 ?></div>
         <div class="label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> 文件</div>

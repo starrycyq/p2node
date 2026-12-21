@@ -7,7 +7,6 @@ Router::get('/admin', function () {
         'posts' => count(Storage::json('blog/posts')),
         'portfolio' => count(Storage::json('portfolio/items')),
         'links' => count(Storage::json('links/items')),
-        'timeline' => count(Storage::json('timeline/items')),
         'files' => count(Storage::list('uploads')),
     ];
     $modules = ModuleManager::getEnabled();
