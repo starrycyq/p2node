@@ -38,6 +38,34 @@
         <div id="msg-result" style="display:none;margin-top:14px;text-align:center;font-size:14px;"></div>
     </div>
 
+    <!-- 留言墙:已回复的留言 + 站长回复(隐藏邮箱,保隐私) -->
+    <?php if (!empty($messages)): ?>
+    <div style="margin-top:40px;" data-aos="fade-up">
+        <div class="qc-mono" style="font-size:11px;letter-spacing:0.15em;color:var(--qc-muted-foreground);margin-bottom:16px;">留言墙 · GUESTBOOK</div>
+        <div class="qc-divide">
+            <?php foreach ($messages as $msg): ?>
+            <div style="padding:18px 0;border-bottom:1px solid var(--qc-border,#e2e8f0);">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                    <span class="qc-serif" style="font-size:15px;font-weight:600;color:var(--qc-foreground);"><?= Template::escape($msg['name']) ?></span>
+                    <span class="qc-mono" style="font-size:11px;color:var(--qc-muted-foreground);"><?= Template::escape($msg['created_at']) ?></span>
+                </div>
+                <p class="qc-sans" style="font-size:14px;color:var(--qc-secondary);line-height:1.8;margin:0 0 10px;">
+                    <?= Template::escape($msg['content']) ?>
+                </p>
+                <?php if (!empty($msg['reply'])): ?>
+                <div style="background:var(--qc-card,#fff);border-left:3px solid var(--qc-primary,#6366f1);padding:12px 16px;border-radius:0 8px 8px 0;">
+                    <div class="qc-mono" style="font-size:11px;color:var(--qc-primary);margin-bottom:4px;">站长回复</div>
+                    <p class="qc-sans" style="font-size:13px;color:var(--qc-secondary);line-height:1.7;margin:0;">
+                        <?= Template::escape($msg['reply']) ?>
+                    </p>
+                </div>
+                <?php endif; ?>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+    <?php endif; ?>
+
     <script src="/static/alpine.min.js"></script>
     <script>
     document.getElementById('message-form').addEventListener('submit', async function(e) {

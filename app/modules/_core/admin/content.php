@@ -70,10 +70,9 @@ Router::post('/admin/blog/edit/(\d+)', function ($id) {
     Response::redirect('/admin/blog');
 });
 
-Router::post('/admin/blog/delete', function () {
+Router::post('/admin/blog/delete/(\d+)', function ($id) {
     Auth::requireLogin();
     Session::validateCsrf();
-    $id = intval(Request::post('id', 0));
     $posts = Storage::json('blog/posts');
     $posts = array_values(array_filter($posts, fn($p) => $p['id'] != $id));
     Storage::json('blog/posts', $posts);

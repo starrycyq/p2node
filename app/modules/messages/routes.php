@@ -3,8 +3,14 @@
 
 // ===== 访客可见:留言页 =====
 Router::get('/messages', function() {
+    // 留言墙:只显示已回复的留言(隐藏邮箱,保隐私)
+    $all = Storage::json('messages/items');
+    $messages = array_filter($all, fn($m) => ($m['status'] ?? '') === 'replied');
+    usort($messages, fn($a, $b) => strtotime($b['replied_at'] ?? $b['created_at']) - strtotime($a['replied_at'] ?? $a['created_at']));
+
     Template::render('messages/visitor', [
         'title' => '留言',
+        'messages' => array_slice($messages, 0, 20),
     ]);
 });
 

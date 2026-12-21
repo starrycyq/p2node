@@ -7,6 +7,7 @@
         <?php if (isset($meta['core']) && $meta['core']) continue; ?>
         <div class="card" style="margin-bottom: 0;">
             <div class="checkbox-group">
+                <input type="hidden" name="modules[<?= Template::escape($name) ?>][enabled]" value="0">
                 <input type="checkbox" id="mod_<?= Template::escape($name) ?>" name="modules[<?= Template::escape($name) ?>][enabled]" value="1" <?= (Config::get("modules.$name.enabled", false)) ? 'checked' : '' ?>>
                 <label for="mod_<?= Template::escape($name) ?>" style="font-weight: 600; display: flex; align-items: center; gap: 5px;">
                     <i data-lucide="<?= Template::escape($meta['lucide'] ?? 'circle') ?>" style="width:14px;height:14px;color:var(--primary);"></i>
