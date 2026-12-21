@@ -17,6 +17,29 @@ Router::get('/admin/security', function () {
     ]);
 });
 
+// 巡检脚本上报结果(供 scripts/inspect.ps1 / inspect.sh 调用)
+// 挂在 /admin 之外:admin 中间件会拦截所有 /admin 路径的未登录请求。
+// 本地 CLI 工具专用:仅允许回环地址调用。
+Router::post('/audit-report', function () {
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    if (!in_array($ip, ['127.0.0.1', '::1'], true)) {
+        http_response_code(403);
+        echo 'forbidden';
+        return;
+    }
+    $input = json_decode(file_get_contents('php://input'), true) ?? [];
+    $findings = (int)($input['findings'] ?? 0);
+    $status = ($findings === 0) ? 'clean' : 'issues';
+    $data = [
+        'ran_at' => date('Y-m-d H:i:s'),
+        'findings' => $findings,
+        'status' => $status,
+        'report' => $input['report'] ?? '',
+    ];
+    Storage::json('audit_last', $data);
+    Response::json(['success' => true, 'status' => $status]);
+});
+
 // ===== 一键动作 =====
 Router::post('/admin/security/actions', function () {
     Auth::requireLogin();

@@ -61,3 +61,35 @@
     巡检仅在本机执行只读检查（端口 / 防火墙 / DNS / 外联 / 文件），结果不会发送到任何外部服务器。定时巡检可加入系统计划任务运行
     <code>scripts\check_ipv6_changed.ps1</code> 或定期手动访问本页。
 </div>
+
+<!-- OS 级巡检:配合巡检脚本,把系统级检查结果回传到本页 -->
+<div class="card" style="margin-top: 14px;">
+    <h3 style="font-size: 15px; margin-bottom: 10px;">
+        <i data-lucide="terminal" style="width: 16px; height: 16px; vertical-align: -3px;"></i>
+        OS 级巡检
+    </h3>
+    <p style="color: var(--text-muted); font-size: 0.85em; margin-bottom: 12px;">
+        Web 巡检覆盖站点层;系统层(进程 / 启动项 / 计划任务 / 账户 / 防火墙规则)
+        由巡检脚本检查,结果回传本页存档。
+    </p>
+    <?php
+    $auditFile = ROOT_DIR . '/data/audit_last.json';
+    $audit = is_file($auditFile) ? (json_decode(file_get_contents($auditFile), true) ?: null) : null;
+    if ($audit):
+    ?>
+    <div style="padding: 12px; border: 1px solid var(--qc-border, #e2e8f0); border-radius: 8px; margin-bottom: 12px;">
+        <span style="color: #10b981; font-weight: 500;">上次巡检:<?= Template::escape($audit['ran_at'] ?? '未知') ?></span>
+        · 发现 <strong><?= (int)($audit['findings'] ?? 0) ?></strong> 项
+        <?= ((int)($audit['findings'] ?? 0) === 0) ? '· 系统干净' : '· 请查看报告' ?>
+    </div>
+    <?php endif; ?>
+    <div style="font-size: 0.85em; color: var(--text-secondary);">
+        <?php if (SecurityCheck::isWindows()): ?>
+        Windows:在管理员 PowerShell 运行
+        <code>scripts\inspect.ps1</code>(巡检完成后结果自动回传本页)
+        <?php else: ?>
+        Linux:
+        <code>sudo bash scripts/inspect.sh</code>(完成后结果自动回传本页)
+        <?php endif; ?>
+    </div>
+</div>

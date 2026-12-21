@@ -20,6 +20,7 @@ class SecurityCheck
             'bruteforce' => self::checkBruteForce(),
             'https'      => self::checkHttps(),
             'files'      => self::checkFilePerms(),
+            'os_audit'   => self::checkOsAudit(),
         ];
     }
 
@@ -516,5 +517,29 @@ class SecurityCheck
             return self::result('warn', '文件权限', '敏感文件对他人可读: ' . implode(', ', $risky) . '（建议 chmod 600）');
         }
         return self::result('ok', '文件权限', '敏感文件权限正常');
+    }
+
+    // ================= OS 级巡检 =================
+    // 检测用户是否跑过桌面/服务器巡检脚本,结果存档在 data/audit_last.json
+    private static function checkOsAudit()
+    {
+        $auditFile = DATA_DIR . '/audit_last.json';
+        if (!is_file($auditFile)) {
+            return self::result('warn', 'OS 级巡检', '尚未运行巡检脚本。Windows:桌面脚本或 scripts\\inspect.ps1;Linux:scripts/inspect.sh');
+        }
+        $data = json_decode(file_get_contents($auditFile), true);
+        if (!$data) {
+            return self::result('warn', 'OS 级巡检', '巡检结果文件损坏,请重新运行');
+        }
+        $when = $data['ran_at'] ?? '未知时间';
+        $findings = (int)($data['findings'] ?? 0);
+        $status = ($data['status'] ?? '') === 'clean' ? 'ok' : 'warn';
+        $detail = "上次巡检:{$when} · 发现 {$findings} 项";
+        if ($findings === 0) {
+            $detail .= ' · 系统干净';
+        } else {
+            $detail .= ' · 建议查看巡检报告';
+        }
+        return self::result($status, 'OS 级巡检', $detail);
     }
 }

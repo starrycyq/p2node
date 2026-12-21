@@ -34,6 +34,7 @@ data/ddns_config.json
 data/login_attempts.json
 data/call_logs.json
 data/hotlist_cache.json
+data/audit_last.json
 data/cache/
 data/logs/
 data/caddy/
