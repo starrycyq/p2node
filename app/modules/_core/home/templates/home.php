@@ -12,7 +12,7 @@
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
                 </span>
-                个人专属空间
+                个人网站
             </div>
 
             <!-- Heading -->

@@ -50,7 +50,7 @@
     <?php else: ?>
     <div class="text-center py-20" data-aos="fade-up">
         <h3 class="qc-serif" style="font-size:20px;color:var(--qc-foreground);margin-bottom:8px;">还没有作品</h3>
-        <p class="qc-sans" style="font-size:14px;color:var(--qc-muted-foreground);">在后台添加你的第一个作品吧</p>
+        <p class="qc-sans" style="font-size:14px;color:var(--qc-muted-foreground);">站长还没有展示作品,过段时间再来看看吧</p>
     </div>
     <?php endif; ?>
 </div>

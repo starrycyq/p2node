@@ -54,7 +54,7 @@
     <?php else: ?>
     <div style="text-align:center;padding:80px 20px;" data-aos="fade-up">
         <p class="qc-serif" style="font-size:22px;color:var(--qc-foreground);margin-bottom:8px;">还没有相册</p>
-        <p class="qc-sans" style="font-size:14px;color:var(--qc-muted-foreground);">在后台创建第一个相册吧</p>
+        <p class="qc-sans" style="font-size:14px;color:var(--qc-muted-foreground);">站长还没有上传照片,过段时间再来看看吧</p>
     </div>
     <?php endif; ?>
 </div>

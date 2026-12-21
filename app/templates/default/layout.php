@@ -447,6 +447,7 @@
 
         <!-- 触发按钮 -->
         <button @click="open = !open"
+                aria-label="联系我:留言或实时通话"
                 class="w-14 h-14 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center">
             <svg x-show="!open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
