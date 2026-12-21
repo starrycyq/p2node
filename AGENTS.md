@@ -119,12 +119,15 @@ Router::post('/example/create', function () {
      所有请求会被 302 到 /install,这是唯一必须走向导的情形)
    - `api.token`:`bin2hex(random_bytes(32))`
    - `modules`:按用户需求启用(默认全开示例模块即可)
+   - **注意**:`messages` 模块**没有公开页面**——访客留言靠首页联系表单
+     提交,后台 `/admin/messages` 查看,启用它不会产生 /messages 页面
    - **注意**:`ipv6-test` 模块建议启用(`"enabled": true`)——部署决策要用
 3. **播种内容**(可选,推荐):两种存储形态——
    - JSON 数组类:`Storage::json('blog/posts', [...])`(博客/作品集/链接等)
    - Markdown 文件类:`Storage::write('pages/about.md', ...)`(关于页)
    - 用框架的 Storage 类写(原子写),不要裸 `file_put_contents`
-4. **验证**:`php scripts/test_framework.php` 必须全过
+4. **验证**:`php scripts/test_framework.php` 必须全过(有 8 个 HTTP 测试 skip 属预期——
+   它们需要运行中的服务器,不影响结论)
 5. **启动**:`php start.php`,确认 `http://localhost:8888` 正常渲染
 6. **交付说明**:告诉用户两种部署模式(CF Tunnel 推荐 / IPv6 直连进阶),
    部署需要用户自己的域名和 DNS 权限——agent 做不了的部分明确说清楚。

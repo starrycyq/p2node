@@ -25,7 +25,9 @@ Router::get('/ipv6-test', function () {
     } else {
         $output = shell_exec('ifconfig') ?: '';
     }
-    if (preg_match_all('/IPv6[地址:\s]+([0-9a-f:]+)/i', $output, $m)) {
+    // 标签后跳过非地址文本(英文 "IPv6 Address" 的 Address 会被 [0-9a-f]+ 误捕),
+    // 只捕获地址形状(≥2 个冒号段)的十六进制串
+    if (preg_match_all('/IPv6[^\n:]*:?\s*([0-9a-f]{1,4}(?::[0-9a-f]{0,4}){2,7})/i', $output, $m)) {
         foreach ($m[1] as $addr) {
             $addr = trim(explode('(', $addr)[0]);
             if ($addr === '' || str_starts_with($addr, 'fe80:')) continue;
