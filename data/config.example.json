@@ -19,7 +19,8 @@
         "creation": { "enabled": false, "title": "创作" },
         "reading": { "enabled": false, "title": "学习" },
         "feeds": { "enabled": false, "title": "动态聚合" },
-        "nodes": { "enabled": false, "title": "节点网络" }
+        "nodes": { "enabled": false, "title": "节点网络" },
+        "ipv6-test": { "enabled": true, "title": "IPv6 检测" }
     },
     "theme": {
         "name": "default",
