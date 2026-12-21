@@ -50,21 +50,6 @@ function appendCallLog(entry) {
   }
 }
 
-function updateCallLog(callId, updates) {
-  try {
-    const logs = JSON.parse(fs.readFileSync(CALL_LOGS_FILE, 'utf8') || '[]');
-    for (let i = logs.length - 1; i >= 0; i--) {
-      if (logs[i].call_id === callId) {
-        Object.assign(logs[i], updates);
-        break;
-      }
-    }
-    fs.writeFileSync(CALL_LOGS_FILE, JSON.stringify(logs, null, 2));
-  } catch (e) {
-    console.error('[记录] 更新失败:', e.message);
-  }
-}
-
 function fmtTime(ms) {
   const d = new Date(ms);
   return d.getFullYear() + '-' +
@@ -255,9 +240,13 @@ wss.on('connection', (ws, req) => {
         console.log('[通话] call_accept: call_id=' + msg.call_id + ', visitor_id=' + call.visitor_id + ', 当前访客数=' + clients.size);
         const ok = sendToVisitor(call.visitor_id, { type: 'call_accepted', call_id: msg.call_id });
         console.log('[通话] sendToVisitor 结果: ' + (ok ? '成功' : '失败'));
-        updateCallLog(msg.call_id, {
+        appendCallLog({
           event: 'call_accept',
+          call_id: msg.call_id,
+          call_type: call.call_type,
+          visitor_name: call.visitor_name,
           accepted_at: fmtTime(Date.now()),
+          timestamp: Date.now(),
         });
         break;
       }
@@ -267,9 +256,13 @@ wss.on('connection', (ws, req) => {
         const call = activeCalls.get(msg.call_id);
         if (!call) return;
         sendToVisitor(call.visitor_id, { type: 'call_rejected', call_id: msg.call_id });
-        updateCallLog(msg.call_id, {
+        appendCallLog({
           event: 'call_reject',
+          call_id: msg.call_id,
+          call_type: call.call_type,
+          visitor_name: call.visitor_name,
           ended_at: fmtTime(Date.now()),
+          timestamp: Date.now(),
         });
         activeCalls.delete(msg.call_id);
         break;
@@ -282,10 +275,14 @@ wss.on('connection', (ws, req) => {
         call.ended_at = new Date().toISOString();
         const fromRole = msg.from === 'owner' ? 'owner' : 'visitor';
         sendToPeer(msg.call_id, { type: 'call_ended', call_id: msg.call_id, from: msg.from }, fromRole);
-        updateCallLog(msg.call_id, {
+        appendCallLog({
           event: 'call_end',
+          call_id: msg.call_id,
+          call_type: call.call_type,
+          visitor_name: call.visitor_name,
           ended_at: fmtTime(Date.now()),
           ended_by: msg.from || client.role,
+          timestamp: Date.now(),
         });
         activeCalls.delete(msg.call_id);
         break;
@@ -375,7 +372,10 @@ wss.on('connection', (ws, req) => {
       for (const [callId, call] of activeCalls) {
         if (call.status === 'active' || call.status === 'ringing') {
           sendToVisitor(call.visitor_id, { type: 'call_ended', call_id: callId, from: 'owner', reason: 'owner_offline' });
-          updateCallLog(callId, { event: 'call_end', ended_by: 'owner', reason: 'owner_offline', ended_at: fmtTime(Date.now()) });
+          appendCallLog({
+            event: 'call_end', call_id: callId, call_type: call.call_type, visitor_name: call.visitor_name,
+            ended_at: fmtTime(Date.now()), ended_by: 'owner', reason: 'owner_offline', timestamp: Date.now(),
+          });
           activeCalls.delete(callId);
         }
       }
@@ -387,7 +387,10 @@ wss.on('connection', (ws, req) => {
         if (call.visitor_id === client.visitorId) {
           if (call.status === 'active') {
             sendToOwner({ type: 'call_ended', call_id: callId, from: client.visitorId, reason: 'visitor_offline' });
-            updateCallLog(callId, { event: 'call_end', ended_by: 'visitor', reason: 'visitor_offline', ended_at: fmtTime(Date.now()) });
+            appendCallLog({
+              event: 'call_end', call_id: callId, call_type: call.call_type, visitor_name: call.visitor_name,
+              ended_at: fmtTime(Date.now()), ended_by: 'visitor', reason: 'visitor_offline', timestamp: Date.now(),
+            });
           }
           activeCalls.delete(callId);
         }
