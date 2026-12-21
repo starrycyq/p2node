@@ -80,6 +80,64 @@ Router::get('/nodes.json', function () {
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 });
 
+// ===== 后台:订阅管理(模块自治,不动核心 admin) =====
+Router::get('/admin/nodes', function () {
+    Auth::requireLogin();
+    Template::setLayout('admin');
+    Template::render('nodes/follows-list', [
+        'title' => '节点订阅',
+        'items' => Storage::json('nodes/follows'),
+    ]);
+});
+
+Router::get('/admin/nodes/create', function () {
+    Auth::requireLogin();
+    Template::setLayout('admin');
+    Template::render('nodes/follows-edit', ['title' => '添加节点', 'item' => null]);
+});
+
+Router::post('/admin/nodes/create', function () {
+    Auth::requireLogin();
+    Session::validateCsrf();
+    $name = trim(Request::post('name', ''));
+    $url = rtrim(trim(Request::post('url', '')), '/');
+    $description = trim(Request::post('description', ''));
+    $theme = trim(Request::post('theme', ''));
+    $order = (int) Request::post('order', 0);
+
+    if ($name === '' || $url === '') {
+        Session::flash('error', '名称和地址不能为空');
+        Response::redirect('/admin/nodes/create');
+    }
+    if (!preg_match('#^https?://#i', $url)) {
+        Session::flash('error', '地址必须以 http:// 或 https:// 开头');
+        Response::redirect('/admin/nodes/create');
+    }
+    $follows = Storage::json('nodes/follows');
+    $follows[] = [
+        'id' => $nextId = max(array_column($follows, 'id'), 0) + 1,
+        'name' => $name,
+        'url' => $url,
+        'description' => $description,
+        'theme' => $theme,
+        'order' => $order,
+    ];
+    Storage::json('nodes/follows', $follows);
+    Session::flash('success', "已订阅 {$name}");
+    Response::redirect('/admin/nodes');
+});
+
+Router::post('/admin/nodes/delete', function () {
+    Auth::requireLogin();
+    Session::validateCsrf();
+    $id = (int) Request::post('id', 0);
+    $follows = Storage::json('nodes/follows');
+    $follows = array_values(array_filter($follows, fn($f) => (int) ($f['id'] ?? 0) !== $id));
+    Storage::json('nodes/follows', $follows);
+    Session::flash('success', '已取消订阅');
+    Response::redirect('/admin/nodes');
+});
+
 // 后台:编辑我的节点公告
 Router::get('/admin/nodes/profile', function () {
     Auth::requireLogin();

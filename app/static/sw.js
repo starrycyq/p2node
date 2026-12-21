@@ -10,6 +10,8 @@ const SHELL = [
     '/static/aos.js',
     '/static/aos.css',
     '/static/fonts/fonts.css',
+    '/themes/default/assets/compat.css',
+    '/modules/_core/realtime/static/signal.js',
     '/static/icons/p2node-192.png',
     '/static/icons/p2node-512.png',
 ];
