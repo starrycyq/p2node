@@ -120,7 +120,9 @@ agent 有 CLI,直接写 `data/config.json` 完成初始化,零摩擦:
 4. **验证**:`php scripts/test_framework.php` 必须全过
 5. **启动**:`php start.php`,确认 `http://localhost:8888` 正常渲染
 6. **交付说明**:告诉用户两种部署模式(CF Tunnel 推荐 / IPv6 直连进阶),
-   部署需要用户自己的域名和 DNS 权限——agent 做不了的部分明确说清楚
+   部署需要用户自己的域名和 DNS 权限——agent 做不了的部分明确说清楚。
+   用户说"发布到公网"时,读 [DEPLOY.md](DEPLOY.md) 按清单执行:
+   每步标了谁执行与验证方式,能验证的别留给用户猜。
 
 **注意**:`data/` 下的文件永远不入库;写凭据只写 `data/config.json`(已 gitignore)。
 agent 修改 `app/` 下代码后,跑 `php scripts/test_framework.php` 确认不破坏现有行为。
