@@ -434,8 +434,8 @@ class Template
 
         // 链接
         $text = preg_replace('/\[([^\]]+)\]\(([^)]+)\)/', '<a href="$2" target="_blank" rel="nofollow">$1</a>', $text);
-        // 过滤 javascript: 协议
-        $text = preg_replace('/href="javascript:[^"]*"/', 'href="#"', $text);
+        // 协议白名单:只允许 http/https,拦截 javascript:/data: 等(大小写不敏感)
+        $text = preg_replace('/href="(?!https?:\/\/)[^"]*"/i', 'href="#"', $text);
 
         // 标题
         $text = preg_replace('/^### (.+)$/m', '<h3>$1</h3>', $text);
