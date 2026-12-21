@@ -3,11 +3,50 @@
 用户说"帮我发布到公网 / 怎么上线"时读此文档。
 每步标注 **谁做**(agent / 用户 / 协作)与**验证方式**——agent 能验证的绝不留给用户猜。
 
+## 术语表(跟用户说话时直接复制,不要自己翻译)
+
+用户是普通人,以下解释已写好通俗版本——**照抄,别改写**,改写会引入歧义:
+
+| 术语 | 跟用户这么说 |
+|------|-------------|
+| **域名** | "你网站的地址,比如 `example.com`。就像门牌号,全世界只有一个,得买。" |
+| **NS 记录(域名服务器)** | "相当于你域名的'户籍登记地'。改 NS = 把域名的管理权交给 Cloudflare。改这一处,以后所有解析都在 CF 后台做。" |
+| **DNS 解析** | "'名字 → 地址'的对照表。浏览器输入 example.com,靠它查到你机器的地址。" |
+| **Cloudflare** | "一个全球大公司,管着很多网站的'门牌 → 地址'对照,还顺带提供免费 HTTPS 和防攻击。免费档就够用。" |
+| **隧道(Tunnel)** | "一条从你电脑主动连出去、到 Cloudflare 的加密通道。你的网站不对外开端口,CF 替你接待访客,再把请求送进来。反了——不是你开大门等人,是你的机器主动去敲 CF 的门。" |
+| **cloudflared** | "Cloudflare 官方的小工具,负责维持上面那条隧道。装一次,以后开机自动连。" |
+| **Token** | "隧道的'通行证',一串乱码。写进配置文件,cloudflared 拿着它才能连上你的隧道。" |
+| **AccessKey(阿里云)** | "阿里云的'钥匙',DDNS 脚本用它改你的域名解析。只给'修改 DNS'这一个权限就够,别给多了。" |
+| **HTTPS / 证书** | "网址前面那个小锁🔒。浏览器要求网站必须带这个锁才让用摄像头/麦克风。Cloudflare 免费自动办,你不用管。" |
+| **IPv6** | "新一代网络地址。你家的宽带如果支持,就能被全世界直接访问,不用端口转发。" |
+| **DDNS** | "'自动更新的 DNS'。你的家庭宽带地址经常变,DDNS 脚本每 5 分钟把你的新地址写进域名解析,域名永远指向你。" |
+
 ## 先问清楚(agent 收集)
 
-1. 有没有域名?在哪家注册商?(没有 → 先去买,这是硬门槛,agent 替代不了)
+1. 有没有域名?在哪家注册商?(没有 → 见下方"买域名",这是硬门槛,agent 替代不了)
 2. 有没有 Cloudflare 账号?(决定走模式 A)
 3. 站点的实际用途?(纯展示 → 模式 A 足够;要 WebRTC 通话 → 模式 B 更完整)
+
+## 买域名(没有域名时)
+
+**跟用户说:**
+"域名就像门牌号,全世界唯一,得买一个。费用大概每年 10-80 块。"
+
+**在哪买(按用户所在地推荐):**
+
+| 用户情况 | 推荐 | 价格参考 |
+|----------|------|----------|
+| 国内用户,要开发票/备案方便 | 阿里云万小评 / 腾讯云 DNSPod | `.com` 约 70-80 元/年,`.top`/`.xyz` 几块钱/年 |
+| 国际,想要最便宜 | Cloudflare Registrar(直接在 CF 买,后续 NS 一步到位) | `.com` 约 80 元/年,按成本价无加价 |
+| 国际,品牌好听 | Namecheap / Porkbun | `.com` 约 60-70 元/年 |
+
+**常规流程(用户操作):**
+1. 上面选一家,注册账号 → 搜索想要的域名(如 `myname.com`)
+2. 加入购物车 → 结算(年付最划算)
+3. 买完把**域名**和**注册商**告诉我,后面接入 Cloudflare 的步骤我给你拼好命令复制粘贴
+
+> **注意:** 本框架不需要 ICP 备案(Cloudflare 托管的域名在国内访问速度可能偏慢,
+> 这是用户权衡的事——agent 如实告知即可,别替用户决定)。IPv6 直连模式同样不强制备案。
 
 ## 模式决策
 
@@ -36,20 +75,36 @@ nslookup -type=NS example.com    # 两个 NS 应指向 *.ns.cloudflare.com
 
 ### Step 2 安装 cloudflared —— agent
 
+优先用仓库自带脚本(自动跳过已存在的):
 ```bash
 # Windows
-winget install cloudflared        # 或下载到 bin/cloudflared.exe
+powershell -ExecutionPolicy Bypass -File scripts\get_cloudflared.ps1
 # Linux
-sudo apt install cloudflared
-cloudflared --version              # 验证
+bash scripts/get_cloudflared.sh
 ```
+验证:`bin/cloudflared.exe --version`(或 Linux 无 .exe 后缀)有版本号即成功。
+下载失败(网络问题)→ 手动:https://github.com/cloudflare/cloudflared/releases/latest
+选 `cloudflared-windows-amd64.exe`(或 linux 对应架构),放到 `bin/`。
+
+> 依赖说明:cloudflared 是**运行时二进制**,不入库(54MB,已 gitignore),
+> 克隆后跑一次脚本即可。`start.bat`/`start.sh` 会自动检测 `bin/cloudflared.exe`。
 
 ### Step 3 创建隧道 —— agent(需用户在浏览器授权一次)
 
 ```bash
-cloudflared tunnel login           # 打开浏览器选域名授权——告诉用户去点
-cloudflared tunnel create p2node   # 记下输出的 Tunnel ID / token
+bin/cloudflared.exe tunnel login    # Windows;Linux 直接 cloudflared tunnel login
 ```
+这一步会打开浏览器让用户选域名授权——**必须域名主人本人点**(CF 的安全设计)。
+告诉用户:"浏览器会打开 Cloudflare 页面,列出你的域名,点 Authorize 即可。"
+
+```bash
+bin/cloudflared.exe tunnel create p2node   # 记下输出的 Tunnel ID / token
+```
+
+**CF 权限说明(用户问起时照抄):**
+- 域名进 CF 后,CF 会自动获得该域名的 DNS 管理权(这是 NS 交接的意思)
+- Zero Trust 面板(Tunnels 所在)免费档可用,无需付费
+- 不需要用户给 CF 任何额外权限——域名主人身份就是全部权限
 
 ### Step 4 DNS 路由 —— agent
 

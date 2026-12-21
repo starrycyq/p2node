@@ -68,6 +68,8 @@ data/ddns_last_ip.txt
 Caddyfile
 bin/caddy.exe
 bin/caddy
+bin/cloudflared.exe
+bin/cloudflared
 
 # ===== DDNS 运行时文件 =====
 scripts/ddns_last_ip.txt
