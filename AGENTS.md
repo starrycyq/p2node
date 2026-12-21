@@ -103,6 +103,28 @@ Router::post('/example/create', function () {
 - 写文件用 `Storage::json()` / `Storage::write()`,它们做原子写(tmp+rename),不要直接 `file_put_contents` 写 `data/`。
 - 首次访问 `/install` 走安装向导,自动生成 `admin.password` 和 `api.token`。
 
+## 新用户建站 playbook(agent 按此执行)
+
+用户说"帮我用 P2Node 搭个网站"之类的话时,**不要走 HTTP 安装向导**——
+agent 有 CLI,直接写 `data/config.json` 完成初始化,零摩擦:
+
+1. **确认环境**:`php -v`(≥8.0)、`node -v`(≥18,仅信令服务需要)
+2. **初始化配置**:复制 `data/config.example.json` → 写 `data/config.json`:
+   - `site.name` / `site.description`:问用户(或用合理默认)
+   - `admin.password`:问用户要一个 ≥8 位密码,存 `Auth::hashPassword($pw)` 的哈希(绝不明文)
+   - `admin.installed`:设 `true`(跳过向导)
+   - `api.token`:`bin2hex(random_bytes(32))`
+   - `modules`:按用户需求启用(默认全开示例模块即可)
+3. **播种内容**(可选,推荐):写 `data/blog/posts.json` 欢迎文章、
+   `data/pages/about.md` 关于页——让用户打开就有东西看
+4. **验证**:`php scripts/test_framework.php` 必须全过
+5. **启动**:`php start.php`,确认 `http://localhost:8888` 正常渲染
+6. **交付说明**:告诉用户两种部署模式(CF Tunnel 推荐 / IPv6 直连进阶),
+   部署需要用户自己的域名和 DNS 权限——agent 做不了的部分明确说清楚
+
+**注意**:`data/` 下的文件永远不入库;写凭据只写 `data/config.json`(已 gitignore)。
+agent 修改 `app/` 下代码后,跑 `php scripts/test_framework.php` 确认不破坏现有行为。
+
 ## 验证命令
 
 ```bash
