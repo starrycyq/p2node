@@ -19,7 +19,12 @@ Router::get('/ipv6-test', function () {
     ];
 
     // 1. 本机全球单播 IPv6 地址(排除 fe80 链路本地与临时地址)
-    $output = shell_exec('ipconfig 2>/dev/null || ifconfig 2>/dev/null') ?: '';
+    // 按平台分命令——Unix 重定向语法(2>/dev/null)在 Windows cmd 下会失败
+    if (stripos(PHP_OS, 'WIN') === 0) {
+        $output = shell_exec('ipconfig') ?: '';
+    } else {
+        $output = shell_exec('ifconfig') ?: '';
+    }
     if (preg_match_all('/IPv6[地址:\s]+([0-9a-f:]+)/i', $output, $m)) {
         foreach ($m[1] as $addr) {
             $addr = trim(explode('(', $addr)[0]);

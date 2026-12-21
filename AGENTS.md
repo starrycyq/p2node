@@ -105,18 +105,25 @@ Router::post('/example/create', function () {
 
 ## 新用户建站 playbook(agent 按此执行)
 
-用户说"帮我用 P2Node 搭个网站"之类的话时,**不要走 HTTP 安装向导**——
-agent 有 CLI,直接写 `data/config.json` 完成初始化,零摩擦:
+用户说"帮我用 P2Node 搭个网站"之类的话时,**走 CLI 直写配置,不要走 HTTP 安装向导**——agent 有 shell,几秒钟完成初始化:
 
 1. **确认环境**:`php -v`(≥8.0)、`node -v`(≥18,仅信令服务需要)
 2. **初始化配置**:复制 `data/config.example.json` → 写 `data/config.json`:
    - `site.name` / `site.description`:问用户(或用合理默认)
-   - `admin.password`:问用户要一个 ≥8 位密码,存 `Auth::hashPassword($pw)` 的哈希(绝不明文)
-   - `admin.installed`:设 `true`(跳过向导)
+   - `admin.password`:问用户要一个 ≥8 位密码,**用 CLI 生成哈希**:
+     ```php
+     php -r "require 'app/core/App.php'; Config::load(); echo Auth::hashPassword('用户密码');"
+     ```
+     把输出(哈希)写进 config.json——**绝不明文存密码**
+   - `admin.installed`:设 `true`(跳过 /install 向导——installed=false 时
+     所有请求会被 302 到 /install,这是唯一必须走向导的情形)
    - `api.token`:`bin2hex(random_bytes(32))`
    - `modules`:按用户需求启用(默认全开示例模块即可)
-3. **播种内容**(可选,推荐):写 `data/blog/posts.json` 欢迎文章、
-   `data/pages/about.md` 关于页——让用户打开就有东西看
+   - **注意**:`ipv6-test` 模块建议启用(`"enabled": true`)——部署决策要用
+3. **播种内容**(可选,推荐):两种存储形态——
+   - JSON 数组类:`Storage::json('blog/posts', [...])`(博客/作品集/链接等)
+   - Markdown 文件类:`Storage::write('pages/about.md', ...)`(关于页)
+   - 用框架的 Storage 类写(原子写),不要裸 `file_put_contents`
 4. **验证**:`php scripts/test_framework.php` 必须全过
 5. **启动**:`php start.php`,确认 `http://localhost:8888` 正常渲染
 6. **交付说明**:告诉用户两种部署模式(CF Tunnel 推荐 / IPv6 直连进阶),

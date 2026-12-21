@@ -35,6 +35,11 @@ data/login_attempts.json
 data/call_logs.json
 data/hotlist_cache.json
 data/audit_last.json
+data/ratelimit.json
+# 运行时产生的其他 JSON 数据文件(留 example 入库)
+data/*.json
+!data/config.example.json
+!data/ddns_config.example.json
 data/cache/
 data/logs/
 data/caddy/

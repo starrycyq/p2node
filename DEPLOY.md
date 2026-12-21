@@ -52,6 +52,8 @@
 
 **先跑 IPv6 检测(agent 执行)**:站点启动后打开 `http://localhost:8888/ipv6-test`,
 页面给一句话结论(ready / partial / none),按结论决策:
+**注意**:`ipv6-test` 模块需在 config.json 里 `"enabled": true` 才加载——
+建站 playbook 已建议默认启用;若 404,先检查 config.json 的模块条目。
 
 | 条件 | 模式 |
 |------|------|
