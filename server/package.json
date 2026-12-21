@@ -1,0 +1,12 @@
+{
+  "name": "p2node-signal-server",
+  "version": "1.0.0",
+  "description": "P2Node 实时信令服务 - 基于 WebSocket,解决 PHP 内置服务器单进程阻塞问题,用于 WebRTC 通话信令和未来直播",
+  "main": "signal-server.js",
+  "scripts": {
+    "start": "node signal-server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

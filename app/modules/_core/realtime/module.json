@@ -1,0 +1,8 @@
+{
+    "name": "realtime",
+    "title": "实时通信",
+    "description": "WebRTC 实时通话(语音/视频),依赖 Node.js 信令服务(server/signal-server.js,端口 8090)",
+    "core": true,
+    "nav_order": 100,
+    "hidden": true
+}

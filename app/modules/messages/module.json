@@ -1,0 +1,16 @@
+{
+  "name": "messages",
+  "title": "留言",
+  "description": "访客留言管理",
+  "version": "1.0.0",
+  "icon": "message-circle",
+  "lucide": "message-circle",
+  "core": false,
+  "settings": {
+    "enable_email_notification": {
+      "type": "boolean",
+      "default": false,
+      "label": "邮件通知"
+    }
+  }
+}

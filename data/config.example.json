@@ -1,0 +1,39 @@
+{
+    "_comment": "站点配置示例。首次访问 /install 安装向导会自动生成 admin.password 和 api.token，无需手动填写。",
+    "site": {
+        "name": "我的网站",
+        "description": "一个基于 P2Node 的个人网站",
+        "author": "你的名字",
+        "keywords": "P2Node,个人网站,博客,知识库",
+        "footer": "© 2026 你的名字 · Powered by P2Node"
+    },
+    "modules": {
+        "home": { "enabled": true, "title": "首页" },
+        "blog": { "enabled": true, "title": "博客" },
+        "knowledge": { "enabled": true, "title": "知识库" },
+        "portfolio": { "enabled": true, "title": "作品" },
+        "gallery": { "enabled": true, "title": "相册" },
+        "timeline": { "enabled": true, "title": "时间线" },
+        "links": { "enabled": true, "title": "链接" },
+        "about": { "enabled": true, "title": "关于" },
+        "files": { "enabled": true, "title": "文件" },
+        "resume": { "enabled": false, "title": "简历" },
+        "tools": { "enabled": false, "title": "工具" },
+        "messages": { "enabled": true, "title": "留言" },
+        "hotlist": { "enabled": false, "title": "热榜" },
+        "public-api": { "enabled": false, "title": "公共API" }
+    },
+    "theme": {
+        "name": "default",
+        "primary_color": "#6366f1",
+        "layout": "standard"
+    },
+    "admin": {
+        "password": "",
+        "installed": false
+    },
+    "api": {
+        "token": "",
+        "enabled": true
+    }
+}

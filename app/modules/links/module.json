@@ -1,0 +1,23 @@
+{
+  "name": "links",
+  "title": "链接",
+  "description": "收藏链接、推荐资源",
+  "version": "1.0.0",
+  "icon": "link", "lucide": "link",
+  "nav_order": 4,
+  "settings": {
+    "enable_categories": {"type": "boolean", "default": true, "label": "启用分类"}
+  },
+  "content_type": {
+    "storage": "json",
+    "file": "links/items",
+    "fields": {
+      "title": {"type": "text", "required": true},
+      "url": {"type": "text", "required": true},
+      "description": {"type": "text"},
+      "icon": {"type": "text"},
+      "category": {"type": "text"},
+      "order": {"type": "number", "default": 0}
+    }
+  }
+}

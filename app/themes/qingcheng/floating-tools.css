@@ -1,0 +1,339 @@
+/* ============================================================
+   清诚主题 · 悬浮工具样式 (Floating Tools)
+   包含:联系 FAB + 回到顶部按钮 + 联系面板(通话+留言表单)
+   依赖:tokens.css(设计 token)、Lucide Icons
+   用法:配合 floating-tools.html + floating-tools.js 使用
+   ============================================================ */
+
+/* ---- 悬浮工具容器 ---- */
+.qc-floating-tools {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+.qc-contact-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--qc-radius-md);
+  box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--qc-primary) 55%, transparent);
+  transition: transform 200ms cubic-bezier(.2,.8,.2,1), box-shadow 200ms cubic-bezier(.2,.8,.2,1);
+}
+.qc-contact-trigger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -10px color-mix(in srgb, var(--qc-primary) 65%, transparent);
+}
+.qc-contact-trigger .qc-seal {
+  transition: transform 200ms cubic-bezier(.2,.8,.2,1);
+}
+.qc-contact-trigger:hover .qc-seal {
+  transform: rotate(-4deg);
+}
+
+/* ---- 回到顶部 ---- */
+.qc-back-to-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--qc-border);
+  background-color: var(--qc-card);
+  color: var(--qc-secondary);
+  cursor: pointer;
+  border-radius: var(--qc-radius-md);
+  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--qc-foreground) 28%, transparent);
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(.2,.8,.2,1), transform 220ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1);
+}
+.qc-back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.qc-back-to-top:hover {
+  color: var(--qc-primary);
+  border-color: color-mix(in srgb, var(--qc-primary) 45%, var(--qc-border));
+}
+
+/* ---- 联系面板:遮罩 + 卡片 ---- */
+.qc-contact-backdrop {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--qc-foreground) 35%, transparent);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(.2,.8,.2,1);
+  z-index: 70;
+}
+.qc-contact-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.qc-contact-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: calc(100vw - 48px);
+  max-width: 380px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background-color: var(--qc-card);
+  border: 1px solid var(--qc-border);
+  border-radius: var(--qc-radius-lg);
+  box-shadow: 0 24px 60px -20px color-mix(in srgb, var(--qc-foreground) 38%, transparent);
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(.2,.8,.2,1), transform 220ms cubic-bezier(.2,.8,.2,1);
+  z-index: 80;
+}
+.qc-contact-panel.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.qc-contact-panel-inner {
+  padding: 22px 22px 20px;
+}
+.qc-contact-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.qc-contact-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--qc-border);
+  background-color: transparent;
+  color: var(--qc-secondary);
+  cursor: pointer;
+  border-radius: var(--qc-radius-sm);
+  transition: color 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1);
+}
+.qc-contact-close:hover {
+  color: var(--qc-primary);
+  border-color: var(--qc-primary);
+}
+
+/* ---- 区块小标题 ---- */
+.qc-contact-section-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--qc-muted-foreground);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* ---- 通话入口 ---- */
+.qc-contact-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.qc-contact-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px;
+  border: 1px solid var(--qc-border);
+  background-color: var(--qc-background);
+  border-radius: var(--qc-radius-md);
+  text-decoration: none;
+  transition: border-color 160ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), transform 160ms cubic-bezier(.2,.8,.2,1);
+}
+.qc-contact-action:hover {
+  border-color: var(--qc-primary);
+  background-color: color-mix(in srgb, var(--qc-primary) 6%, var(--qc-background));
+  transform: translateY(-1px);
+}
+.qc-contact-action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background-color: var(--qc-primary);
+  color: var(--qc-primary-foreground);
+  border-radius: var(--qc-radius-sm);
+  flex-shrink: 0;
+}
+.qc-contact-action-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* ---- 留言表单 ---- */
+.qc-contact-form { display: flex; flex-direction: column; gap: 10px; }
+.qc-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.qc-form-label {
+  font-size: 12px;
+  color: var(--qc-secondary);
+  letter-spacing: 0.04em;
+}
+.qc-form-input,
+.qc-form-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  background-color: var(--qc-background);
+  border: 1px solid var(--qc-border);
+  color: var(--qc-foreground);
+  font-size: 14px;
+  border-radius: var(--qc-radius-sm);
+  outline: none;
+  transition: border-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1);
+}
+.qc-form-input::placeholder,
+.qc-form-textarea::placeholder {
+  color: var(--qc-muted-foreground);
+}
+.qc-form-input:focus,
+.qc-form-textarea:focus {
+  border-color: var(--qc-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--qc-primary) 18%, transparent);
+}
+.qc-form-textarea {
+  resize: vertical;
+  min-height: 84px;
+  line-height: 1.6;
+  font-family: var(--qc-font-sans);
+}
+.qc-form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 11px 16px;
+  background-color: var(--qc-primary);
+  color: var(--qc-primary-foreground);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  border: none;
+  border-radius: var(--qc-radius-sm);
+  cursor: pointer;
+  transition: background-color 160ms cubic-bezier(.2,.8,.2,1), transform 160ms cubic-bezier(.2,.8,.2,1);
+}
+.qc-form-submit:hover {
+  background-color: color-mix(in srgb, var(--qc-foreground) 12%, var(--qc-primary));
+}
+.qc-form-submit:active {
+  transform: translateY(1px);
+}
+
+/* ---- 移动端微调 ---- */
+@media (max-width: 640px) {
+  .qc-floating-tools { right: 16px; bottom: 16px; gap: 10px; }
+  .qc-contact-panel { right: 16px; bottom: 16px; width: calc(100vw - 32px); max-width: none; }
+}
+
+/* ---- 减少动效 ---- */
+@media (prefers-reduced-motion: reduce) {
+  .qc-contact-trigger,
+  .qc-contact-trigger .qc-seal,
+  .qc-back-to-top,
+  .qc-contact-backdrop,
+  .qc-contact-panel,
+  .qc-contact-action,
+  .qc-contact-close,
+  .qc-form-input,
+  .qc-form-textarea,
+  .qc-form-submit { transition-duration: 0.01ms; }
+}
+
+/* ---- 确保 hidden 属性立即生效(防止导航切换时闪现) ---- */
+#qc-contact-panel[hidden],
+#qc-contact-backdrop[hidden] {
+  display: none;
+}
+
+/* ---- 浮动通话指示器(通话中面板关闭时显示) ---- */
+.qc-call-indicator {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 14px;
+  background: var(--qc-card);
+  border: 1px solid var(--qc-border);
+  border-radius: var(--qc-radius-md);
+  box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--qc-foreground) 28%, transparent);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(.2,.8,.2,1), transform 220ms cubic-bezier(.2,.8,.2,1);
+}
+.qc-call-indicator.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.qc-call-indicator-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  flex-shrink: 0;
+  animation: qc-pulse 1.5s ease-in-out infinite;
+}
+@keyframes qc-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.qc-call-indicator-text {
+  font-family: var(--qc-font-sans);
+  font-size: 13px;
+  color: var(--qc-foreground);
+  font-weight: 500;
+}
+.qc-call-indicator-hangup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: var(--qc-radius-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 160ms;
+}
+.qc-call-indicator-hangup:hover {
+  background: #dc2626;
+}
+
+/* ---- 移动端 ---- */
+@media (max-width: 640px) {
+  .qc-call-indicator { right: 16px; bottom: 16px; }
+}

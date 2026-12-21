@@ -1,0 +1,9 @@
+{
+  "name": "security",
+  "title": "安全巡检",
+  "description": "一键安全体检：端口、防火墙、DNS漂移、外联、密钥、上传目录、登录爆破",
+  "version": "1.0.0",
+  "icon": "shield", "lucide": "shield",
+  "core": true,
+  "settings": {}
+}

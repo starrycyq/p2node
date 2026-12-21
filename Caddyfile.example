@@ -1,0 +1,50 @@
+# P2Node Caddy 配置示例
+#
+# 实际运行时,Caddyfile 由 scripts/generate_caddyfile.php 自动生成
+# 此文件仅作为参考,展示完整配置结构
+#
+# 使用方法:
+#   1. 修改 data/ddns_config.json 填入你的域名
+#   2. 运行 php scripts/generate_caddyfile.php 自动生成 Caddyfile
+#   3. 或参考本文件手动编写
+
+# ===== HTTP → HTTPS 自动跳转 =====
+your-domain.com {
+    # 反向代理到 PHP 内置服务器
+    reverse_proxy 127.0.0.1:8888
+
+    # Node.js 信令服务(WebSocket 升级)
+    # /ws 路径由 signal-server.js 处理(端口 8090)
+    handle /ws* {
+        reverse_proxy 127.0.0.1:8090
+    }
+
+    # 自动 HTTPS 证书
+    # 方式 A: HTTP-01(需要公网 80 端口可达)
+    # 方式 B: DNS-01(推荐 IPv6-only 部署,使用 alidns 插件)
+    #
+    # DNS-01 配置示例:
+    # tls {
+    #     dns alidns {
+    #         access_key_id "your_access_key"
+    #         access_key_secret "your_access_secret"
+    #     }
+    # }
+
+    # 静态文件缓存优化
+    header /static/* Cache-Control "public, max-age=31536000, immutable"
+    header /themes/*/assets/* Cache-Control "public, max-age=31536000, immutable"
+
+    # 安全头
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+
+    # 日志
+    log {
+        output file data/caddy/access.log
+        format json
+    }
+}

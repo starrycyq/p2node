@@ -1,0 +1,23 @@
+{
+  "name": "portfolio",
+  "title": "作品集",
+  "description": "展示项目、作品和案例",
+  "version": "1.0.0",
+  "icon": "briefcase", "lucide": "briefcase",
+  "nav_order": 3,
+  "settings": {
+    "items_per_page": {"type": "number", "default": 12, "label": "每页数量"}
+  },
+  "content_type": {
+    "storage": "json",
+    "file": "portfolio/items",
+    "fields": {
+      "title": {"type": "text", "required": true},
+      "description": {"type": "text", "required": true},
+      "image": {"type": "text"},
+      "url": {"type": "text"},
+      "tags": {"type": "array"},
+      "order": {"type": "number", "default": 0}
+    }
+  }
+}

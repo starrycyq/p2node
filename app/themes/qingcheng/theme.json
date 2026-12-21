@@ -1,0 +1,23 @@
+{
+  "name": "qingcheng",
+  "title": "清诚 · 东方人文编辑风",
+  "description": "宣纸米白 / 浓墨 / 朱砂红 · 思源宋体 + 思源黑体。东方哲学与 AI 创造之力的交汇之处。",
+  "version": "1.0.0",
+  "author": "清诚",
+  "colors": {
+    "primary": "#9F1239",
+    "bg": "#F4EFE3",
+    "card_bg": "#FBF7EC",
+    "text": "#1C1917"
+  },
+  "layout": "editorial",
+  "features": ["responsive", "dark-mode", "floating-contact", "reading-system"],
+  "fonts": {
+    "serif": "Noto Serif SC",
+    "sans": "Noto Sans SC",
+    "mono": "JetBrains Mono"
+  },
+  "prefix": "qc",
+  "brand_char": "",
+  "favicon_char": "P"
+}

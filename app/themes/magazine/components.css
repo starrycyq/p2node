@@ -1,0 +1,343 @@
+/* ============================================================
+   暖刊主题 · 组件库 (Warm Magazine Components)
+   依赖:tokens.css(--mg-* 变量)
+   命名前缀:mg-
+   ============================================================ */
+
+/* ---- 字体工具类 ---- */
+.mg-serif {
+  font-family: var(--mg-font-serif);
+}
+.mg-sans {
+  font-family: var(--mg-font-sans);
+}
+.mg-mono {
+  font-family: var(--mg-font-mono);
+}
+
+/* ---- 杂志大标题 ---- */
+.mg-h1 {
+  font-family: var(--mg-font-serif);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--mg-foreground);
+}
+
+.mg-h2 {
+  font-family: var(--mg-font-serif);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--mg-foreground);
+}
+
+/* ---- 杂志眉题(mono 大写,棕色) ---- */
+.mg-eyebrow {
+  font-family: var(--mg-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--mg-primary);
+  display: inline-block;
+}
+
+/* ---- 首字下沉(Drop Cap) ---- */
+.mg-dropcap::first-letter {
+  float: left;
+  font-family: var(--mg-font-serif);
+  font-size: 4em;
+  font-weight: 700;
+  line-height: 0.8;
+  padding-right: 8px;
+  padding-top: 4px;
+  color: var(--mg-primary);
+}
+
+/* ---- 导语 ---- */
+.mg-lead {
+  font-family: var(--mg-font-sans);
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--mg-secondary);
+  font-weight: 400;
+}
+
+/* ---- 棕色小标签 ---- */
+.mg-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  background: var(--mg-primary-light);
+  color: var(--mg-primary);
+  border-radius: var(--mg-radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+/* ---- 链接下划线生长(棕色) ---- */
+.mg-underline {
+  position: relative;
+  color: var(--mg-foreground);
+  text-decoration: none;
+  background-image: linear-gradient(var(--mg-primary), var(--mg-primary));
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 240ms cubic-bezier(.2, .8, .2, 1);
+}
+.mg-underline:hover {
+  color: var(--mg-primary);
+  background-size: 100% 1px;
+}
+
+/* ---- 导航链接 ---- */
+.mg-nav-link {
+  position: relative;
+  color: var(--mg-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 200ms cubic-bezier(.2, .8, .2, 1);
+}
+.mg-nav-link:hover {
+  color: var(--mg-primary);
+}
+.mg-nav-link[data-active="true"],
+.mg-nav-link.active {
+  color: var(--mg-primary);
+  font-weight: 600;
+}
+.mg-nav-link[data-active="true"]::after,
+.mg-nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--mg-primary);
+  border-radius: 1px;
+}
+
+/* ---- 行 hover(标题转棕色) ---- */
+.mg-row-hover {
+  transition: transform 200ms cubic-bezier(.2, .8, .2, 1);
+}
+.mg-row-hover .mg-row-title,
+.mg-row-hover .mg-serif {
+  transition: color 200ms cubic-bezier(.2, .8, .2, 1);
+}
+.mg-row-hover:hover .mg-row-title,
+.mg-row-hover:hover .mg-serif {
+  color: var(--mg-primary);
+}
+.mg-row-hover .mg-row-arrow {
+  transition: transform 200ms cubic-bezier(.2, .8, .2, 1), color 200ms cubic-bezier(.2, .8, .2, 1);
+}
+.mg-row-hover:hover .mg-row-arrow {
+  transform: translateX(4px);
+  color: var(--mg-accent);
+}
+
+/* ---- 实心棕色 CTA 按钮 ---- */
+.mg-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 22px;
+  background: var(--mg-primary);
+  color: var(--mg-primary-foreground);
+  border: 1px solid var(--mg-primary);
+  border-radius: var(--mg-radius);
+  font-family: var(--mg-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 200ms cubic-bezier(.2, .8, .2, 1), transform 200ms cubic-bezier(.2, .8, .2, 1), box-shadow 200ms cubic-bezier(.2, .8, .2, 1);
+  white-space: nowrap;
+}
+.mg-cta:hover {
+  background: var(--mg-primary-hover);
+  border-color: var(--mg-primary-hover);
+  color: var(--mg-primary-foreground);
+  transform: translateY(-1px);
+  box-shadow: var(--mg-shadow-md);
+}
+.mg-cta:active {
+  transform: translateY(0);
+}
+
+/* ---- 描边 CTA ---- */
+.mg-cta-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 22px;
+  background: transparent;
+  color: var(--mg-primary);
+  border: 1px solid var(--mg-primary);
+  border-radius: var(--mg-radius);
+  font-family: var(--mg-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 200ms cubic-bezier(.2, .8, .2, 1), color 200ms cubic-bezier(.2, .8, .2, 1);
+  white-space: nowrap;
+}
+.mg-cta-outline:hover {
+  background: var(--mg-primary-light);
+  color: var(--mg-primary-hover);
+}
+
+/* ---- 细线列表(mg-divide) ---- */
+.mg-divide > * + * {
+  border-top: 1px solid var(--mg-border);
+}
+
+/* ---- 杂志卡片(白底 + 1px 边框 + 轻阴影 + 8px 圆角) ---- */
+.mg-card {
+  background: var(--mg-card);
+  border: 1px solid var(--mg-border);
+  border-radius: var(--mg-radius);
+  box-shadow: var(--mg-shadow);
+  transition: border-color 200ms cubic-bezier(.2, .8, .2, 1), box-shadow 200ms cubic-bezier(.2, .8, .2, 1), transform 200ms cubic-bezier(.2, .8, .2, 1);
+}
+.mg-card:hover {
+  border-color: var(--mg-primary);
+  box-shadow: var(--mg-shadow-md);
+}
+
+/* ---- 杂志拉引(Georgia 衬线斜体 + 左侧 3px 棕色竖线) ---- */
+.mg-pullquote {
+  font-family: var(--mg-font-serif);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--mg-foreground);
+  border-left: 3px solid var(--mg-primary);
+  padding-left: 20px;
+  margin: 32px 0;
+}
+
+/* ---- 作者署名行(mono 13px,含日期/分类/阅读时间) ---- */
+.mg-byline {
+  font-family: var(--mg-font-mono);
+  font-size: 13px;
+  color: var(--mg-muted-foreground);
+  letter-spacing: 0.01em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.mg-byline .mg-byline-sep {
+  color: var(--mg-border);
+  user-select: none;
+}
+
+/* ---- 章节编号(赭橙 mono) ---- */
+.mg-num {
+  font-family: var(--mg-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--mg-accent);
+  text-transform: uppercase;
+}
+
+/* ---- 棕色印章徽标(用于站名牌) ---- */
+.mg-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mg-primary);
+  color: var(--mg-primary-foreground);
+  border-radius: var(--mg-radius-sm);
+  font-family: var(--mg-font-serif);
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+/* ---- 时间线(竖向) ---- */
+.mg-timeline {
+  position: relative;
+  padding-left: 20px;
+}
+.mg-timeline::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--mg-border);
+}
+.mg-timeline-dot {
+  position: absolute;
+  left: -20px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mg-card);
+  border: 2px solid var(--mg-primary);
+  box-shadow: 0 0 0 3px var(--mg-background);
+}
+
+/* ---- 标题分割线 ---- */
+.mg-divider {
+  height: 1px;
+  background: var(--mg-border);
+  border: none;
+  margin: 32px 0;
+}
+
+/* ---- 隐藏滚动条但保留滚动 ---- */
+.mg-scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.mg-scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.mg-scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--mg-border);
+  border-radius: 2px;
+}
+.mg-scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--mg-muted-foreground);
+}
+
+/* ---- 选中文字 ---- */
+::selection {
+  background: var(--mg-primary-light);
+  color: var(--mg-primary-hover);
+}
+
+/* ---- 滚动条(全局) ---- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--mg-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--mg-border);
+  border-radius: 5px;
+  border: 2px solid var(--mg-background);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mg-muted-foreground);
+}

@@ -1,0 +1,10 @@
+{
+  "_comment": "DDNS 配置示例。复制本文件为 ddns_config.json 并填入你的阿里云凭证。",
+  "_comment_env": "也可改用环境变量 ALIYUN_ACCESS_KEY_ID / ALIYUN_ACCESS_KEY_SECRET / DDNS_DOMAIN / DDNS_RR_LIST，更安全。",
+  "access_key_id": "",
+  "access_key_secret": "",
+  "domain": "",
+  "rr_list": ["@", "www"],
+  "https_port": "8443",
+  "cf_tunnel": false
+}

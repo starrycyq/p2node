@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  # PHP 核心自测：无需服务器，test_framework.php 的 HTTP Phase 会自动 skip
+  php-test:
+    name: PHP Core Tests (PHP ${{ matrix.php-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ['8.0', '8.1', '8.2', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v4
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: pdo_sqlite
+          coverage: none
+
+      - name: Run framework tests
+        run: php scripts/test_framework.php
+
+  # 信令服务测试：需先启动 signal-server.js（监听 8090），再跑 test-signal.js
+  # test-signal.js 末尾 process.exit(0) 自退出；本 step 负责拉起/回收服务器
+  signal-test:
+    name: Signal Server Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: server
+
+      - name: Run signal tests
+        run: |
+          set +e
+          node signal-server.js &
+          SERVER_PID=$!
+          # 等待 8090 端口就绪（最多 ~15s）
+          for i in $(seq 1 30); do
+            if node -e "require('net').connect(8090).on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))" 2>/dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+          node test-signal.js
+          EXIT_CODE=$?
+          kill $SERVER_PID 2>/dev/null
+          wait $SERVER_PID 2>/dev/null
+          exit $EXIT_CODE
+        working-directory: server

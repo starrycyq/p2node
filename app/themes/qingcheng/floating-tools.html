@@ -1,0 +1,69 @@
+    <!-- ============ 悬浮工具:联系 + 回到顶部 ============ -->
+    <div id="qc-floating-tools" class="qc-floating-tools">
+      <button id="qc-contact-trigger" class="qc-contact-trigger" type="button" aria-label="联系站主">
+        <span class="qc-seal" aria-hidden="true">P</span>
+      </button>
+      <button id="qc-back-to-top" class="qc-back-to-top" type="button" aria-label="回到顶部">
+        <i data-lucide="arrow-up" style="width:20px;height:20px;"></i>
+      </button>
+    </div>
+
+    <div id="qc-contact-backdrop" class="qc-contact-backdrop" aria-hidden="true" hidden></div>
+    <aside id="qc-contact-panel" class="qc-contact-panel" role="dialog" aria-modal="true" aria-label="联系站主" aria-hidden="true" hidden>
+      <div class="qc-contact-panel-inner">
+        <header class="qc-contact-panel-head">
+          <div class="flex items-center gap-3">
+            <span class="qc-seal" aria-hidden="true">P</span>
+            <div>
+              <div class="qc-serif text-foreground" style="font-size:18px;font-weight:600;letter-spacing:0.04em;">联系站主</div>
+              <div class="qc-mono text-muted-foreground" style="font-size:11px;letter-spacing:0.15em;">CONTACT</div>
+            </div>
+          </div>
+          <button id="qc-contact-close" class="qc-contact-close" type="button" aria-label="关闭">
+            <i data-lucide="x" style="width:18px;height:18px;"></i>
+          </button>
+        </header>
+
+        <div class="qc-contact-section-label qc-mono">通话 · CALL</div>
+        <div class="qc-contact-actions">
+          <a href="#" class="qc-contact-action" data-type="voice">
+            <span class="qc-contact-action-icon">
+              <i data-lucide="phone" style="width:18px;height:18px;"></i>
+            </span>
+            <span class="qc-contact-action-text">
+              <span class="qc-serif text-foreground" style="font-size:14px;font-weight:600;">语音通话</span>
+              <span class="qc-sans text-muted-foreground" style="font-size:11px;">Voice</span>
+            </span>
+          </a>
+          <a href="#" class="qc-contact-action" data-type="video">
+            <span class="qc-contact-action-icon">
+              <i data-lucide="video" style="width:18px;height:18px;"></i>
+            </span>
+            <span class="qc-contact-action-text">
+              <span class="qc-serif text-foreground" style="font-size:14px;font-weight:600;">视频通话</span>
+              <span class="qc-sans text-muted-foreground" style="font-size:11px;">Video</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="qc-contact-section-label qc-mono">留言 · MESSAGE</div>
+        <form class="qc-contact-form" onsubmit="return false;">
+          <!-- 蜜罐字段:对真实用户隐藏,机器人会自动填充,后端命中即丢弃 -->
+          <input type="text" name="website" tabindex="-1" autocomplete="off"
+                 style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true" />
+          <div class="qc-form-row">
+            <label class="qc-form-label qc-sans" for="qc-contact-name">称呼</label>
+            <input id="qc-contact-name" name="name" type="text" class="qc-form-input qc-sans" placeholder="如何称呼您" />
+          </div>
+          <div class="qc-form-row">
+            <label class="qc-form-label qc-sans" for="qc-contact-contact">联系方式</label>
+            <input id="qc-contact-contact" name="contact" type="text" class="qc-form-input qc-sans" placeholder="邮箱 / 微信 / 电话" />
+          </div>
+          <div class="qc-form-row">
+            <label class="qc-form-label qc-sans" for="qc-contact-message">留言内容</label>
+            <textarea id="qc-contact-message" name="message" rows="3" class="qc-form-textarea qc-sans" placeholder="想对站主说的话…"></textarea>
+          </div>
+          <button type="submit" class="qc-form-submit qc-sans">寄出留言</button>
+        </form>
+      </div>
+    </aside>

@@ -1,0 +1,10 @@
+{
+  "name": "home",
+  "title": "首页",
+  "description": "个人站首页，展示各模块摘要",
+  "version": "1.0.0",
+  "icon": "home", "lucide": "home",
+  "nav_order": 0,
+  "core": true,
+  "settings": {}
+}

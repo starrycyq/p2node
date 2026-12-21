@@ -1,0 +1,20 @@
+{
+  "name": "files",
+  "title": "文件",
+  "description": "文件上传和分享下载",
+  "version": "1.0.0",
+  "icon": "folder-open", "lucide": "folder-open",
+  "nav_order": 6,
+  "settings": {
+    "max_size": {"type": "number", "default": 50, "label": "最大文件大小(MB)"}
+  },
+  "content_type": {
+    "storage": "directory",
+    "file": "uploads",
+    "fields": {
+      "filename": {"type": "text"},
+      "size": {"type": "number"},
+      "uploaded_at": {"type": "datetime"}
+    }
+  }
+}

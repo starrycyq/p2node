@@ -1,0 +1,23 @@
+# NOTICE — 第三方代码声明
+
+P2Node 以 vendored(直接拷贝进仓库)方式内置以下第三方前端库,均用于
+`app/static/`。它们各自保留原许可证,本框架的 MIT 许可不受影响。
+使用者分发本框架时须同时保留本文件及下列各库的许可证条款。
+
+| 文件 | 项目 | 许可证 | 来源 |
+|------|------|--------|------|
+| `app/static/tailwind.min.js` | Tailwind CSS v3 | MIT | https://tailwindcss.com |
+| `app/static/alpine.min.js` | Alpine.js v3 | MIT | https://alpinejs.dev |
+| `app/static/lucide.min.js` | Lucide 图标库 | ISC | https://lucide.dev |
+| `app/static/aos.js` `app/static/aos.css` | AOS (Animate On Scroll) | MIT | https://michalsnik.github.io/aos |
+| `app/static/fonts/**` `app/static/fonts.css` | Inter 字体 | SIL Open Font License 1.1 | https://rsms.me/inter |
+
+说明:
+
+- 上述库均为 minified 构建产物,版本以后续 `git log` 中 vendored 更新为准。
+- Inter 字体按 OFL 1.1 要求:禁止单独售卖字体本身,允许随软件分发(本框架即属此情形)。
+- Tailwind / Alpine / AOS 的 MIT 许可证文本见各库官方仓库。
+- Lucide 图标为 ISC 许可,与 MIT 条款实质等价(允许商用/修改/再分发,附保留版权声明)。
+
+P2Node 自身代码(`app/core/`、`app/modules/`、`app/routes/`、`app/themes/`、
+`server/`、`www/`、`start.*` 等)按根目录 LICENSE 的 MIT 条款发布。

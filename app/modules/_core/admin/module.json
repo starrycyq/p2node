@@ -1,0 +1,9 @@
+{
+  "name": "admin",
+  "title": "后台管理",
+  "description": "站点管理控制台",
+  "version": "1.0.0",
+  "icon": "settings", "lucide": "settings",
+  "core": true,
+  "settings": {}
+}

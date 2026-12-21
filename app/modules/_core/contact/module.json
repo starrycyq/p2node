@@ -1,0 +1,10 @@
+{
+  "name": "contact",
+  "title": "联系",
+  "description": "联系模块:WebRTC P2P 直连通话信令接入。基于 IPv6 实现访客与站主的点对点通讯,未来可扩展直播。访客留言功能见 messages 模块。",
+  "version": "1.0.0",
+  "icon": "phone",
+  "lucide": "phone",
+  "core": true,
+  "settings": {}
+}

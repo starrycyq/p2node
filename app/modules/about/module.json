@@ -1,0 +1,16 @@
+{
+  "name": "about",
+  "title": "关于",
+  "description": "个人介绍页面",
+  "version": "1.0.0",
+  "icon": "user", "lucide": "user",
+  "nav_order": 9,
+  "settings": {},
+  "content_type": {
+    "storage": "markdown",
+    "file": "pages/about",
+    "fields": {
+      "content": {"type": "markdown", "required": true}
+    }
+  }
+}

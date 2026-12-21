@@ -1,0 +1,96 @@
+<?php
+// 后台认证路由（安装、登录、登出）
+
+Router::middleware('/admin(?!/login)', function () {
+    if (!Auth::check()) {
+        Response::redirect('/admin/login');
+        return false;
+    }
+    return true;
+});
+
+// 安装向导：已安装后禁止访问（防重装攻击）
+Router::get('/install', function () {
+    if (Config::get('admin.installed')) {
+        Response::redirect('/');
+    }
+    Template::setLayout('install');
+    Template::render('install', ['title' => '安装向导']);
+});
+
+Router::post('/install', function () {
+    if (Config::get('admin.installed')) {
+        Response::redirect('/');
+    }
+
+    $siteName = Request::post('site_name', '我的个人空间');
+    $siteDesc = Request::post('site_desc', '欢迎来到我的个人主页');
+    $password = Request::post('password', '');
+
+    if (empty($password) || strlen($password) < 8) {
+        Session::flash('error', '请设置管理员密码（至少8位，建议包含大小写字母与数字）');
+        Response::redirect('/install');
+    }
+
+    session_regenerate_id(true);
+
+    Config::set('site.name', $siteName);
+    Config::set('site.description', $siteDesc);
+    Config::set('admin.password', Auth::hashPassword($password));
+    Config::set('admin.installed', true);
+    Config::set('api.token', bin2hex(random_bytes(32)));
+    Config::save();
+
+    Storage::json('blog/posts', [
+        [
+            'id' => 1,
+            'title' => '欢迎来到 P2Node',
+            'content' => "这是你的第一篇博客文章。\n\nP2Node 是一个去中心化的个人服务器框架，让你可以轻松搭建自己的个人空间。\n\n## 功能特点\n\n- 个人主页\n- 博客系统\n- 文件分享\n- 后台管理\n\n开始探索吧！",
+            'created_at' => date('Y-m-d H:i:s'),
+            'tags' => ['P2Node', '教程']
+        ]
+    ]);
+
+    Storage::write('pages/about.md', "## 关于我\n\n在这里介绍一下自己吧！");
+
+    Session::set('admin_logged_in', true);
+    Auth::clearLoginFailures($_SERVER['REMOTE_ADDR'] ?? '127.0.0.1');
+    Response::redirect('/admin');
+});
+
+Router::get('/admin/login', function () {
+    if (Auth::check()) {
+        Response::redirect('/admin');
+    }
+    Template::setLayout('admin');
+    Template::render('admin/login', ['title' => '登录']);
+});
+
+Router::post('/admin/login', function () {
+    Session::validateCsrf();
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
+
+    if (Auth::isLoginLocked($ip)) {
+        $remaining = Auth::getRemainingLockoutTime($ip);
+        $minutes = ceil($remaining / 60);
+        Session::flash('error', "登录尝试次数过多，请 {$minutes} 分钟后再试");
+        Response::redirect('/admin/login');
+    }
+
+    $password = Request::post('password');
+    if (Auth::login($password)) {
+        Auth::clearLoginFailures($ip);
+        session_regenerate_id(true);
+        Session::set('admin_logged_in', true);
+        Response::redirect('/admin');
+    }
+
+    Auth::recordLoginFailure($ip);
+    Session::flash('error', '密码错误');
+    Response::redirect('/admin/login');
+});
+
+Router::get('/admin/logout', function () {
+    Auth::logout();
+    Response::redirect('/');
+});

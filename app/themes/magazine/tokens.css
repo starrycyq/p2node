@@ -1,0 +1,125 @@
+/* ============================================================
+   暖刊主题 · 设计 Token (Warm Magazine Design Tokens)
+   主题:温暖杂志风
+   配色:温暖米色 #FAF6F0 / 深棕墨 #3D2B1F / 焦糖棕 #8B5E3C
+   字体:Georgia 衬线(标题)+ Noto Sans SC 无衬线(正文)+ JetBrains Mono
+   用法:在 <head> 引入此文件即可启用全部设计 token
+   ============================================================ */
+
+/* ---- 字体加载 ---- */
+/* Georgia 为系统自带衬线字体,无需 CDN */
+/* Noto Sans SC + Inter 由 /static/fonts.css 本地加载(避免 Google Fonts CDN 连接失败) */
+/* JetBrains Mono / ui-monospace 走系统回退 */
+
+/* ============================================================
+   暖刊 · 温暖杂志风 (Warm Magazine)
+   温暖米色 / 深棕墨 / 焦糖棕 · Georgia 衬线 + Noto Sans SC
+   ============================================================ */
+
+:root {
+  /* ---- Surfaces ---- */
+  --mg-background: #FAF6F0;          /* 温暖米色,主背景 */
+  --mg-foreground: #3D2B1F;          /* 深棕墨,正文 */
+  --mg-card: #FFFFFF;                /* 纯白卡面,杂志感 */
+  --mg-card-foreground: #3D2B1F;
+  --mg-popover: #FFFFFF;
+  --mg-popover-foreground: #3D2B1F;
+
+  /* ---- Brand accent: 焦糖棕(可大面积用) ---- */
+  --mg-primary: #8B5E3C;             /* 焦糖棕 */
+  --mg-primary-foreground: #FAF6F0;
+  --mg-primary-light: rgba(139, 94, 60, 0.08);
+  --mg-primary-hover: #7A4E2E;
+
+  /* ---- Muted / neutral ---- */
+  --mg-muted: #F0E9DD;               /* 浅米褐,次要背景 */
+  --mg-muted-foreground: #8B7D6B;    /* 灰棕,辅助文字 */
+  --mg-secondary: #6B5D54;           /* 暖灰,次要文字 */
+  --mg-secondary-foreground: #FAF6F0;
+
+  /* ---- Accent: 赭橙(点睛色) ---- */
+  --mg-accent: #C2410C;              /* 赭橙,用于编号/hover 强调 */
+
+  /* ---- Lines ---- */
+  --mg-border: #E5DDD0;              /* 米褐边 */
+  --mg-border-light: #F0E9DD;
+  --mg-input: #E5DDD0;
+  --mg-ring: #8B5E3C;
+
+  /* ---- Semantic states ---- */
+  --mg-success: #4D7C5A;             /* 苔绿 */
+  --mg-success-foreground: #FAF6F0;
+  --mg-warning: #B45309;             /* 赭石 */
+  --mg-warning-foreground: #FAF6F0;
+  --mg-danger: #9F1239;              /* 朱砂,仅错误状态 */
+  --mg-danger-foreground: #FAF6F0;
+
+  /* ---- Radius scale ---- */
+  --mg-radius-sm: 4px;
+  --mg-radius: 8px;
+  --mg-radius-lg: 12px;
+
+  /* ---- Shadows(极轻,给卡片一点深度) ---- */
+  --mg-shadow-xs: 0 1px 2px rgba(61, 43, 31, 0.04);
+  --mg-shadow: 0 1px 3px rgba(61, 43, 31, 0.06);
+  --mg-shadow-md: 0 4px 12px rgba(61, 43, 31, 0.08);
+  --mg-shadow-lg: 0 8px 24px rgba(61, 43, 31, 0.10);
+
+  /* ---- Typography ---- */
+  --mg-font-serif: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  --mg-font-sans: 'Noto Sans SC', 'Inter', -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --mg-font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+}
+
+/* ---- Dark variant(夜读暖棕) ---- */
+.dark {
+  --mg-background: #1A1410;          /* 深棕黑 */
+  --mg-foreground: #E5DDD0;          /* 米色字 */
+  --mg-card: #241D17;                /* 深棕卡面 */
+  --mg-card-foreground: #E5DDD0;
+  --mg-popover: #241D17;
+  --mg-popover-foreground: #E5DDD0;
+  --mg-primary: #C4956C;             /* 浅棕,夜色下更柔 */
+  --mg-primary-foreground: #1A1410;
+  --mg-primary-light: rgba(196, 149, 108, 0.10);
+  --mg-primary-hover: #D4A57E;
+  --mg-muted: #2A2018;
+  --mg-muted-foreground: #A89888;
+  --mg-secondary: #B5A595;
+  --mg-secondary-foreground: #1A1410;
+  --mg-accent: #E8703A;
+  --mg-border: #332A22;
+  --mg-border-light: #2A2018;
+  --mg-input: #332A22;
+  --mg-ring: #C4956C;
+  --mg-success: #7BA888;
+  --mg-success-foreground: #1A1410;
+  --mg-warning: #D89B5A;
+  --mg-warning-foreground: #1A1410;
+  --mg-danger: #E879A1;
+  --mg-danger-foreground: #1A1410;
+  --mg-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --mg-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --mg-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --mg-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- Body defaults ---- */
+body {
+  font-family: var(--mg-font-sans);
+  background-color: var(--mg-background);
+  color: var(--mg-foreground);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- 减少动效 ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "blog",
+  "title": "博客",
+  "description": "发布和管理博客文章",
+  "version": "1.0.0",
+  "icon": "pen-line", "lucide": "pen-line",
+  "nav_order": 2,
+  "settings": {
+    "posts_per_page": {"type": "number", "default": 10, "label": "每页文章数"},
+    "enable_tags": {"type": "boolean", "default": true, "label": "启用标签"}
+  },
+  "content_type": {
+    "storage": "json",
+    "file": "blog/posts",
+    "fields": {
+      "title": {"type": "text", "required": true},
+      "content": {"type": "markdown", "required": true},
+      "series": {"type": "text", "label": "系列"},
+      "tags": {"type": "array"},
+      "cover": {"type": "text"},
+      "created_at": {"type": "datetime"},
+      "updated_at": {"type": "datetime"}
+    }
+  }
+}

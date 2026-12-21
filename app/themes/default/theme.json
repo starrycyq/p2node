@@ -1,0 +1,13 @@
+{
+  "name": "default",
+  "title": "默认主题",
+  "description": "简洁现代的默认主题",
+  "colors": {
+    "primary": "#667eea",
+    "bg": "#f4f5f9",
+    "card_bg": "#ffffff",
+    "text": "#1a1a2e"
+  },
+  "layout": "sidebar",
+  "features": ["responsive"]
+}

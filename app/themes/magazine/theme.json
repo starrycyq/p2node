@@ -1,0 +1,28 @@
+{
+    "name": "magazine",
+    "title": "暖刊 · 温暖杂志风",
+    "description": "温暖杂志风主题,米色与棕色的阅读气质。Medium/Substack 气质,Georgia 衬线大字,适合长文内容创作者。 (实验性:模板尚不完整,部分页面会回退到 default 主题)",
+    "version": "1.0.0",
+    "author": "暖刊",
+    "colors": {
+        "primary": "#8B5E3C",
+        "bg": "#FAF6F0",
+        "card_bg": "#FFFFFF",
+        "text": "#3D2B1F"
+    },
+    "layout": "magazine",
+    "features": [
+        "responsive",
+        "serif-headings",
+        "drop-cap",
+        "dark-mode",
+        "reading-system"
+    ],
+    "fonts": {
+        "serif": "Georgia",
+        "sans": "Noto Sans SC",
+        "mono": "JetBrains Mono"
+    },
+    "prefix": "mg",
+    "experimental": true
+}

@@ -1,0 +1,21 @@
+{
+  "name": "gallery",
+  "title": "相册",
+  "description": "照片墙、图片展示",
+  "version": "1.0.0",
+  "icon": "image", "lucide": "image",
+  "nav_order": 7,
+  "settings": {
+    "images_per_page": {"type": "number", "default": 20, "label": "每页图片数"}
+  },
+  "content_type": {
+    "storage": "json",
+    "file": "gallery/albums",
+    "fields": {
+      "title": {"type": "text", "required": true},
+      "description": {"type": "text"},
+      "images": {"type": "array"},
+      "created_at": {"type": "datetime"}
+    }
+  }
+}

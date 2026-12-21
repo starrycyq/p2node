@@ -1,0 +1,96 @@
+/* ============================================================
+   清诚主题 · 设计 Token (Eastern Editorial Design Tokens)
+   主题:东方人文编辑风
+   配色:宣纸米白 #F4EFE3 / 浓墨 #1C1917 / 朱砂红 #9F1239
+   字体:Noto Serif SC + Noto Sans SC + JetBrains Mono
+   用法:在 <head> 引入此文件即可启用全部设计 token
+   ============================================================ */
+
+/* ---- 字体加载 ---- */
+/* Noto Sans SC + Inter 由 /static/fonts/fonts.css 本地加载(避免 Google Fonts CDN 连接失败) */
+/* Noto Serif SC / JetBrains Mono 走系统回退(Source Han Serif SC / Songti SC / ui-monospace) */
+
+/* ============================================================
+   清诚 · 东方人文编辑风 (Eastern Editorial)
+   宣纸米白 / 浓墨 / 朱砂红 · 思源宋体 + 思源黑体
+   ============================================================ */
+
+:root {
+  /* ---- Surfaces ---- */
+  --qc-background: #F4EFE3;          /* 宣纸米白 */
+  --qc-foreground: #1C1917;          /* 浓墨 stone-900 */
+  --qc-card: #FBF7EC;                /* 提白卡面 */
+  --qc-card-foreground: #1C1917;
+  --qc-popover: #FBF7EC;
+  --qc-popover-foreground: #1C1917;
+
+  /* ---- Brand accent: 朱砂 ---- */
+  --qc-primary: #9F1239;             /* 朱砂红 rose-800 */
+  --qc-primary-foreground: #FBF7EC;
+
+  /* ---- Muted / neutral ---- */
+  --qc-muted: #EAE2CF;               /* 浅米褐 */
+  --qc-muted-foreground: #6B6357;    /* 灰墨 */
+  --qc-secondary: #3F4A52;           /* 远山黛,用于次要文字与图标 */
+  --qc-secondary-foreground: #FBF7EC;
+
+  /* ---- Lines ---- */
+  --qc-border: #D9CFB8;              /* 米褐边 */
+  --qc-input: #D9CFB8;
+  --qc-ring: #9F1239;
+
+  /* ---- Semantic states ---- */
+  --qc-destructive: #9F1239;
+  --qc-destructive-foreground: #FBF7EC;
+  --qc-success: #4D7C5A;             /* 苔绿 */
+  --qc-success-foreground: #FBF7EC;
+  --qc-warning: #B45309;             /* 赭石 */
+  --qc-warning-foreground: #FBF7EC;
+
+  /* ---- Radius scale ---- */
+  --qc-radius-sm: 2px;
+  --qc-radius-md: 4px;
+  --qc-radius-lg: 6px;
+}
+
+/* ---- Dark variant (墨韵夜读) ---- */
+.dark {
+  --qc-background: #14110E;          /* 深墨 */
+  --qc-foreground: #EAE2CF;          /* 米色字 */
+  --qc-card: #1E1A16;
+  --qc-card-foreground: #EAE2CF;
+  --qc-popover: #1E1A16;
+  --qc-popover-foreground: #EAE2CF;
+  --qc-primary: #E879A1;             /* 浅朱,夜色下更柔 */
+  --qc-primary-foreground: #14110E;
+  --qc-muted: #2A241E;
+  --qc-muted-foreground: #A89E88;
+  --qc-secondary: #8A95A0;
+  --qc-secondary-foreground: #14110E;
+  --qc-border: #332C25;
+  --qc-input: #332C25;
+  --qc-ring: #E879A1;
+  --qc-destructive: #E879A1;
+  --qc-destructive-foreground: #14110E;
+  --qc-success: #7BA888;
+  --qc-success-foreground: #14110E;
+  --qc-warning: #D89B5A;
+  --qc-warning-foreground: #14110E;
+}
+
+/* ---- Typography ---- */
+:root {
+  --qc-font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  --qc-font-sans: "Noto Sans SC", "Inter", system-ui, -apple-system, sans-serif;
+  --qc-font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+}
+
+/* ---- Body defaults ---- */
+body {
+  font-family: var(--qc-font-sans);
+  background-color: var(--qc-background);
+  color: var(--qc-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}

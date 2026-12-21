@@ -1,0 +1,206 @@
+/* ============================================================
+   清诚主题 · 组件类样式 (Component Classes)
+   包含:字体工具类 / 印章 / 下划线 / 导航 / 行 hover / 标签 / CTA
+   用法:配合 tokens.css 使用
+   ============================================================ */
+
+/* ---- 隐藏滚动条 ---- */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ---- [data-icon] 图标 mask 工具样式 ---- */
+[data-icon] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  background-color: currentColor;
+}
+
+/* ---- 字体系统 (东方人文编辑风) ---- */
+.qc-serif { font-family: var(--qc-font-serif); text-wrap: balance; word-break: keep-all; }
+.qc-sans { font-family: var(--qc-font-sans); }
+.qc-mono { font-family: var(--qc-font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+
+/* ---- 栏目标题系统 ---- */
+.qc-h2 {
+  font-family: var(--qc-font-serif);
+  color: var(--qc-foreground);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.qc-num {
+  font-family: var(--qc-font-mono);
+  color: var(--qc-primary);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 朱砂印章 (品牌标记) ---- */
+.qc-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--qc-primary);
+  color: var(--qc-primary-foreground);
+  font-family: var(--qc-font-serif);
+  font-weight: 700;
+  border-radius: var(--qc-radius-sm);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--qc-primary-foreground) 12%, transparent);
+}
+
+/* ---- 朱砂小标签印章 ---- */
+.qc-tag-seal {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--qc-primary);
+  color: var(--qc-primary-foreground);
+  font-family: var(--qc-font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 2px 7px;
+  border-radius: var(--qc-radius-sm);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* ---- 编辑式细线分栏列表 ---- */
+.qc-divide > * + * { border-top: 1px solid var(--qc-border); }
+
+/* ---- 下划线生长 (CTA / 内联链接) ---- */
+.qc-underline {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  transition: color 160ms cubic-bezier(.2,.8,.2,1);
+}
+.qc-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 1px;
+  background-color: var(--qc-primary);
+  transition: width 160ms cubic-bezier(.2,.8,.2,1);
+}
+.qc-underline:hover::after,
+.qc-underline:focus-visible::after { width: 100%; }
+.qc-underline:hover,
+.qc-underline:focus-visible { color: var(--qc-primary); }
+
+/* ---- 导航链接下划线 ---- */
+.qc-nav-link {
+  position: relative;
+  display: inline-block;
+  color: var(--qc-secondary);
+  text-decoration: none;
+  transition: color 160ms cubic-bezier(.2,.8,.2,1);
+}
+.qc-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 1px;
+  background-color: var(--qc-primary);
+  transition: width 160ms cubic-bezier(.2,.8,.2,1);
+}
+.qc-nav-link:hover { color: var(--qc-primary); }
+.qc-nav-link:hover::after { width: 100%; }
+.qc-nav-link[data-active="true"] { color: var(--qc-primary); }
+.qc-nav-link[data-active="true"]::after { width: 100%; }
+
+/* ---- 时间线竖线 + 朱砂圆点 ---- */
+.qc-timeline { position: relative; padding-left: 28px; }
+.qc-timeline::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background-color: var(--qc-border);
+}
+.qc-timeline-dot {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--qc-primary);
+}
+
+/* ---- 行 hover:标题转朱砂 + 箭头显现 ---- */
+.qc-row-title { transition: color 160ms cubic-bezier(.2,.8,.2,1); }
+.qc-row-hover:hover .qc-row-title,
+.qc-row-hover:focus-within .qc-row-title { color: var(--qc-primary); }
+.qc-row-arrow {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 160ms cubic-bezier(.2,.8,.2,1), transform 160ms cubic-bezier(.2,.8,.2,1);
+}
+.qc-row-hover:hover .qc-row-arrow,
+.qc-row-hover:focus-within .qc-row-arrow { opacity: 1; transform: translateX(0); }
+.qc-row-icon {
+  color: var(--qc-muted-foreground);
+  transition: color 160ms cubic-bezier(.2,.8,.2,1);
+}
+.qc-row-hover:hover .qc-row-icon,
+.qc-row-hover:focus-within .qc-row-icon { color: var(--qc-primary); }
+
+/* ---- 实心 CTA 按钮 ---- */
+.qc-cta-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  background-color: var(--qc-primary);
+  color: var(--qc-primary-foreground);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border: 1px solid var(--qc-primary);
+  border-radius: var(--qc-radius-sm);
+  transition: background-color 160ms cubic-bezier(.2,.8,.2,1);
+}
+.qc-cta-solid:hover {
+  background-color: color-mix(in srgb, var(--qc-foreground) 12%, var(--qc-primary));
+}
+
+/* ---- 减少动效 ---- */
+@media (prefers-reduced-motion: reduce) {
+  .qc-underline::after,
+  .qc-underline,
+  .qc-nav-link::after,
+  .qc-nav-link,
+  .qc-row-title,
+  .qc-row-arrow,
+  .qc-row-icon,
+  .qc-cta-solid { transition-duration: 0.01ms; }
+}
+@media (hover: none) {
+  .qc-underline:hover::after,
+  .qc-nav-link:hover::after { width: 0; }
+  .qc-underline:hover,
+  .qc-nav-link:hover { color: inherit; }
+  .qc-nav-link[data-active="true"] { color: var(--qc-primary); }
+  .qc-nav-link[data-active="true"]::after { width: 100%; }
+  .qc-row-hover:hover .qc-row-arrow { opacity: 1; transform: none; }
+}

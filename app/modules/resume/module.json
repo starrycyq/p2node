@@ -1,0 +1,23 @@
+{
+  "name": "resume",
+  "title": "简历",
+  "description": "个人简历、技能和经历",
+  "version": "1.0.0",
+  "icon": "file-text", "lucide": "file-text",
+  "nav_order": 5,
+  "settings": {},
+  "content_type": {
+    "storage": "json",
+    "file": "resume/data",
+    "fields": {
+      "name": {"type": "text", "required": true},
+      "title": {"type": "text"},
+      "bio": {"type": "text"},
+      "avatar": {"type": "text"},
+      "skills": {"type": "array"},
+      "experience": {"type": "array"},
+      "education": {"type": "array"},
+      "contact": {"type": "object"}
+    }
+  }
+}

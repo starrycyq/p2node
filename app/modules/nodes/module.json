@@ -1,0 +1,22 @@
+{
+  "name": "nodes",
+  "title": "节点网络",
+  "description": "我的节点清单与关系图:发现并订阅其他 P2Node 站点",
+  "version": "1.0.0",
+  "icon": "network", "lucide": "network",
+  "nav_order": 20,
+  "settings": {
+    "public_announce": {"type": "boolean", "default": true, "label": "公开节点公告(nodes.json),允许其他站点拉取"}
+  },
+  "content_type": {
+    "storage": "json",
+    "file": "nodes/follows",
+    "fields": {
+      "name": {"type": "text", "required": true},
+      "url": {"type": "text", "required": true},
+      "description": {"type": "text"},
+      "theme": {"type": "text"},
+      "order": {"type": "number", "default": 0}
+    }
+  }
+}
