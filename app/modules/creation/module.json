@@ -1,0 +1,20 @@
+{
+  "name": "creation",
+  "title": "创作",
+  "description": "音乐 MV 与影像作品,slug 路由 + HTTP Range 流式播放",
+  "version": "1.0.0",
+  "icon": "film", "lucide": "film",
+  "nav_order": 10,
+  "content_type": {
+    "storage": "json",
+    "file": "creation/items",
+    "fields": {
+      "title": {"type": "text", "required": true},
+      "slug": {"type": "text", "required": true},
+      "file": {"type": "text", "required": true},
+      "description": {"type": "text"},
+      "duration": {"type": "text"},
+      "created_at": {"type": "datetime"}
+    }
+  }
+}

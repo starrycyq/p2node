@@ -47,6 +47,9 @@ data/resume/
 data/messages/
 data/pages/
 data/uploads/
+data/creation/
+data/reading/
+data/nodes/
 data/chat-archive/
 data/public_apis*.json
 data/api_test_results.json

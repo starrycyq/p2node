@@ -1,0 +1,20 @@
+{
+  "name": "reading",
+  "title": "学习",
+  "description": "在线阅读经典文集,自包含阅读站 + realpath 防护的静态服务",
+  "version": "1.0.0",
+  "icon": "book-open", "lucide": "book-open",
+  "nav_order": 11,
+  "content_type": {
+    "storage": "json",
+    "file": "reading/items",
+    "fields": {
+      "title": {"type": "text", "required": true},
+      "slug": {"type": "text", "required": true},
+      "author": {"type": "text"},
+      "description": {"type": "text"},
+      "volumes": {"type": "number"},
+      "source": {"type": "text"}
+    }
+  }
+}
