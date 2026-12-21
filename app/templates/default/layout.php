@@ -649,6 +649,8 @@
             delay: 100
         });
     </script>
+    <!-- 图标渲染器:data-lucide 图标统一替换为内联 SVG -->
+    <script src="/themes/default/assets/icons.js"></script>
     <!-- PWA 注册:HTTPS 环境下生效,站点即成为手机上的 app;局域网 http 下静默跳过 -->
     <script>
         if ('serviceWorker' in navigator && location.protocol === 'https:') {

@@ -30,98 +30,63 @@
 <body>
     <div class="sidebar">
         <h2>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-            </svg>
+            <i data-lucide="hexagon" style="width:20px;height:20px;"></i>
             <?= Template::escape($site['name'] ?? 'P2Node') ?>
         </h2>
         <nav>
             <a href="/admin" <?= ($title ?? '') === '后台管理' ? 'class="active"' : '' ?>>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="7" height="7" />
-                    <rect x="14" y="3" width="7" height="7" />
-                    <rect x="14" y="14" width="7" height="7" />
-                    <rect x="3" y="14" width="7" height="7" />
-                </svg> 仪表盘
+                <i data-lucide="layout-dashboard"></i> 仪表盘
             </a>
             <div class="nav-section">内容管理</div>
             <a href="/admin/blog" <?= strpos($title ?? '', '文章') !== false ? 'class="active"' : '' ?>>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 20h9" />
-                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-                </svg> 文章
+                <i data-lucide="pen-line"></i> 文章
             </a>
             <a href="/admin/portfolio" <?= strpos($title ?? '', '作品') !== false ? 'class="active"' : '' ?>>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                </svg> 作品集
+                <i data-lucide="briefcase"></i> 作品集
             </a>
             <a href="/admin/links" <?= strpos($title ?? '', '链接') !== false ? 'class="active"' : '' ?>>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                </svg> 链接
+                <i data-lucide="link"></i> 链接
             </a>
-            <div class="nav-section">页面与资源</div>
             <a href="/admin/gallery" <?= strpos($title ?? '', '相册') !== false ? 'class="active"' : '' ?>>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                </svg> 相册
+                <i data-lucide="image"></i> 相册
+            </a>
+            <a href="/admin/about/resume" <?= strpos($title ?? '', '简历') !== false ? 'class="active"' : '' ?>>
+                <i data-lucide="user"></i> 简历数据
+            </a>
+            <div class="nav-section">互动与资源</div>
+            <a href="/admin/messages" <?= strpos($title ?? '', '留言') !== false ? 'class="active"' : '' ?>>
+                <i data-lucide="message-square"></i> 留言管理
             </a>
             <a href="/admin/files" <?= strpos($title ?? '', '文件') !== false ? 'class="active"' : '' ?>>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-                </svg> 文件
+                <i data-lucide="folder-open"></i> 文件
             </a>
             <a href="/admin/pages" <?= ($title ?? '') === '页面管理' ? 'class="active"' : '' ?>>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
-                    <polyline points="13 2 13 9 20 9" />
-                </svg> 页面
+                <i data-lucide="file-text"></i> 页面
+            </a>
+            <div class="nav-section">基础能力</div>
+            <a href="/admin/feeds/sources" <?= strpos($title ?? '', '数据源') !== false ? 'class="active"' : '' ?>>
+                <i data-lucide="rss"></i> 数据源
+            </a>
+            <a href="/admin/nodes" <?= strpos($title ?? '', '节点') !== false ? 'class="active"' : '' ?>>
+                <i data-lucide="network"></i> 节点网络
             </a>
             <div class="nav-section">系统</div>
             <a href="/admin/security" <?= ($title ?? '') === '安全巡检' ? 'class="active"' : '' ?>>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                    <path d="M9 12l2 2 4-4" />
-                </svg> 安全巡检
-            </a>
-            <a href="/admin/messages" <?= strpos($title ?? '', '留言') !== false ? 'class="active"' : '' ?>>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                </svg> 留言管理
+                <i data-lucide="shield"></i> 安全巡检
             </a>
             <a href="/admin/call-logs" <?= strpos($title ?? '', '通话') !== false ? 'class="active"' : '' ?>>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg> 通话记录
+                <i data-lucide="phone"></i> 通话记录
             </a>
             <a href="/admin/settings" <?= ($title ?? '') === '站点设置' ? 'class="active"' : '' ?>>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="3" />
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                </svg> 站点设置
+                <i data-lucide="settings"></i> 站点设置
             </a>
             <a href="/admin/modules" <?= ($title ?? '') === '模块管理' ? 'class="active"' : '' ?>>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20.91 8.84 14.8 2.72a2.8 2.8 0 0 0-3.79 0L3.1 10.62a2.8 2.8 0 0 0 0 3.79l6.12 6.12a2.8 2.8 0 0 0 3.79 0l7.9-7.9a2.8 2.8 0 0 0 0-3.79z" />
-                </svg> 模块管理
+                <i data-lucide="puzzle"></i> 模块管理
             </a>
         </nav>
         <div class="bottom">
-            <a href="/" target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                </svg> 查看站点</a>
-            <a href="/admin/logout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                    <polyline points="16 17 21 12 16 7" />
-                    <line x1="21" y1="12" x2="9" y2="12" />
-                </svg> 退出登录</a>
+            <a href="/" target="_blank"><i data-lucide="external-link"></i> 查看站点</a>
+            <a href="/admin/logout"><i data-lucide="log-out"></i> 退出登录</a>
         </div>
     </div>
 
