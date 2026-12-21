@@ -18,7 +18,7 @@ Router::get('/', function () {
     Template::render('home', [
         'title' => '首页',
         'posts' => $posts,
-        'items' => $items,
+        'portfolioItems' => $items,
         'links' => $links,
         'albums' => $albums,
         'files' => $files,

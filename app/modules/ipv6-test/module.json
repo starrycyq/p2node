@@ -4,6 +4,5 @@
   "description": "一键检测本机 IPv6 直连能力:有全球地址?出站可达?结论一句话——决定走 CF Tunnel 还是 IPv6 直连",
   "version": "1.0.0",
   "icon": "globe", "lucide": "globe",
-  "nav_order": 30,
   "core": false
 }

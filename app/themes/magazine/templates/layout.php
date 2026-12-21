@@ -176,7 +176,7 @@
     // 页脚导航:跳过 portfolio / taiji,均分两列
     $footerNav = [];
     foreach ($navModules as $name => $meta) {
-        if ($name === 'portfolio' || $name === 'taiji') continue;
+        
         $footerNav[$name] = $meta;
     }
     $half = (int) ceil(count($footerNav) / 2);
@@ -199,7 +199,7 @@
             <!-- 桌面导航 -->
             <nav class="hidden md:flex items-center gap-8" style="font-size:14px;">
                 <?php foreach ($navModules as $name => $meta): ?>
-                <?php if ($name === 'portfolio' || $name === 'taiji') continue; ?>
+                <?php  ?>
                 <a href="/<?= $name === 'home' ? '' : $name ?>"
                    class="mg-nav-link"
                    data-active="<?= ($currentModule ?? '') === $name ? 'true' : 'false' ?>">
@@ -234,7 +234,7 @@
              style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--mg-border);">
             <div class="max-w-[1200px] mx-auto px-6 py-4 flex flex-col gap-1">
                 <?php foreach ($navModules as $name => $meta): ?>
-                <?php if ($name === 'portfolio' || $name === 'taiji') continue; ?>
+                <?php  ?>
                 <a href="/<?= $name === 'home' ? '' : $name ?>"
                    class="mg-nav-link py-2"
                    style="font-size:14px;"

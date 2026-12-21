@@ -1,6 +1,13 @@
 <?php
 // 留言模块路由
 
+// ===== 访客可见:留言页 =====
+Router::get('/messages', function() {
+    Template::render('messages/visitor', [
+        'title' => '留言',
+    ]);
+});
+
 // ===== 公开 API：访客提交留言 =====
 // 防护措施:限流 + 蜜罐字段 + 邮箱格式校验 + 长度限制
 Router::post('/api/messages', function() {

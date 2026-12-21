@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "icon": "message-circle",
   "lucide": "message-circle",
+  "nav_order": 8,
   "core": false,
   "settings": {
     "enable_email_notification": {

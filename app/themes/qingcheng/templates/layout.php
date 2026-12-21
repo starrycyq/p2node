@@ -183,7 +183,7 @@
     // 页脚导航:跳过 portfolio,均分两列
     $footerNav = [];
     foreach ($navModules as $name => $meta) {
-        if ($name === 'portfolio') continue;
+        
         $footerNav[$name] = $meta;
     }
     $half = (int) ceil(count($footerNav) / 2);
@@ -206,7 +206,7 @@
             <!-- 桌面导航 -->
             <nav class="hidden md:flex items-center gap-8" style="font-size:14px;">
                 <?php foreach ($navModules as $name => $meta): ?>
-                <?php if ($name === 'portfolio') continue; ?>
+                <?php  ?>
                 <a href="/<?= $name === 'home' ? '' : $name ?>"
                    class="qc-nav-link"
                    data-active="<?= ($currentModule ?? '') === $name ? 'true' : 'false' ?>">
@@ -241,7 +241,7 @@
              style="background: rgba(244, 239, 227, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--qc-border);">
             <div class="max-w-[1200px] mx-auto px-6 py-4 flex flex-col gap-1">
                 <?php foreach ($navModules as $name => $meta): ?>
-                <?php if ($name === 'portfolio') continue; ?>
+                <?php  ?>
                 <a href="/<?= $name === 'home' ? '' : $name ?>"
                    class="qc-nav-link py-2"
                    style="font-size:14px;"

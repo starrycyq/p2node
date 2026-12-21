@@ -223,7 +223,7 @@
             <!-- Desktop Nav -->
             <nav class="hidden md:flex items-center gap-1">
                 <?php foreach ($navModules as $name => $meta): ?>
-                <?php if ($name === 'portfolio') continue; ?>
+                <?php  ?>
                 <a href="/<?= $name === 'home' ? '' : $name ?>"
                    class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
                           <?= ($currentModule ?? '') === $name
