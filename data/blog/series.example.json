@@ -1,0 +1,17 @@
+[
+    {
+        "id": "tech",
+        "name": "技术笔记",
+        "color": "#3b82f6"
+    },
+    {
+        "id": "life",
+        "name": "生活随笔",
+        "color": "#10b981"
+    },
+    {
+        "id": "reading",
+        "name": "读书摘抄",
+        "color": "#f59e0b"
+    }
+]
